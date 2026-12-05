@@ -300,3 +300,10 @@ mua cong thuc"
 **Context**: DELIVER - Implementation approval gate, version 2.
 
 ---
+## Deployment Request
+**Timestamp**: 2026-12-05T17:38:33Z
+**User Message**: "DEPLOY BẰNG SUPADATA VÀ VERCEL ĐI"
+**Agent Reply**: "Mid-flow change: adds the skipped Infrastructure Design stage. Not started yet. Vercel's filesystem does not persist, so the online copy needs Postgres and file storage; docs/TECH_STACK.md requires SQLite, so the proposal keeps SQLite locally and uses DATABASE_URL online. Neither the Vercel nor the Supabase CLI is installed, and the agent cannot create accounts. Wrote deploy-questions.md (what 'Supadata' means, hosting shape, storage, what the user can do, initial data, admin password)."
+**Context**: DELIVER - Implementation approval gate still open; Infrastructure Design proposed.
+
+---
