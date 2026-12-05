@@ -1,0 +1,176 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  ShareShot demo for about 2 days: one EC2 instance runs the app (FastAPI serving the built React site,
+  SQLite on the instance disk) behind CloudFront for HTTPS. Delete the stack to remove everything.
+
+Parameters:
+  RepoUrl:
+    Type: String
+    Default: https://github.com/DatNguyenSE/take-ownership.git
+    Description: Public git repo the instance clones at creation.
+  Branch:
+    Type: String
+    Default: main
+  InstanceType:
+    Type: String
+    Default: t3.small
+    AllowedValues: [t3.small, t3.medium]
+  AdminPasswordParameter:
+    Type: String
+    Default: /shareshot/admin-password
+    Description: SSM SecureString holding the admin password for the online copy. Create it before the stack.
+  CloudFrontPrefixList:
+    Type: String
+    Default: pl-31a34658
+    Description: com.amazonaws.global.cloudfront.origin-facing in this region; only CloudFront may reach the instance.
+  ImageId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+
+Resources:
+  AppSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: ShareShot app port, reachable only from CloudFront
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 8000
+          ToPort: 8000
+          SourcePrefixListId: !Ref CloudFrontPrefixList
+          Description: CloudFront origin-facing
+      Tags:
+        - { Key: Name, Value: shareshot-demo }
+
+  InstanceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+      Policies:
+        - PolicyName: read-admin-password
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ssm:GetParameter
+                Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter${AdminPasswordParameter}
+
+  InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref InstanceRole]
+
+  Instance:
+    Type: AWS::EC2::Instance
+    CreationPolicy:
+      ResourceSignal:
+        Timeout: PT25M
+    Properties:
+      ImageId: !Ref ImageId
+      InstanceType: !Ref InstanceType
+      IamInstanceProfile: !Ref InstanceProfile
+      SecurityGroupIds: [!GetAtt AppSecurityGroup.GroupId]
+      MetadataOptions:
+        HttpTokens: required
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs: { VolumeSize: 20, VolumeType: gp3, Encrypted: true, DeleteOnTermination: true }
+      Tags:
+        - { Key: Name, Value: shareshot-demo }
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          set -euo pipefail
+          export HOME=/root
+          exec > >(tee -a /var/log/shareshot-setup.log) 2>&1
+          signal() { /opt/aws/bin/cfn-signal -e "$1" --stack ${AWS::StackName} --resource Instance --region ${AWS::Region} || true; }
+          trap 'signal 1' ERR
+
+          dnf install -y git tar xz aws-cfn-bootstrap
+
+          NODE=v22.20.0
+          curl -fsSL "https://nodejs.org/dist/$NODE/node-$NODE-linux-x64.tar.xz" | tar -xJ -C /opt
+          for bin in node npm npx; do ln -sf "/opt/node-$NODE-linux-x64/bin/$bin" "/usr/local/bin/$bin"; done
+          curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin UV_NO_MODIFY_PATH=1 sh
+
+          useradd --create-home shareshot
+          sudo -u shareshot git clone --depth 1 --branch "${Branch}" "${RepoUrl}" /home/shareshot/app
+          sudo -u shareshot -H env PATH=/usr/local/bin:/usr/bin:/bin bash -c 'cd ~/app && npm ci && npm run build'
+
+          ADMIN_PW="$(aws ssm get-parameter --region ${AWS::Region} --name '${AdminPasswordParameter}' --with-decryption --query Parameter.Value --output text)"
+          sudo -u shareshot -H env PATH=/usr/local/bin:/usr/bin:/bin SS_ADMIN_PASSWORD="$ADMIN_PW" bash -c 'cd ~/app && uv run python -m backend.seed'
+          unset ADMIN_PW
+
+          cat > /etc/systemd/system/shareshot.service <<'UNIT'
+          [Unit]
+          Description=ShareShot
+          After=network-online.target
+
+          [Service]
+          User=shareshot
+          WorkingDirectory=/home/shareshot/app
+          Environment=SS_HOST=0.0.0.0
+          Environment=PATH=/usr/local/bin:/usr/bin:/bin
+          ExecStart=/usr/local/bin/uv run --no-sync python -m backend.serve 8000
+          Restart=always
+
+          [Install]
+          WantedBy=multi-user.target
+          UNIT
+          systemctl daemon-reload
+          systemctl enable --now shareshot
+
+          for i in $(seq 1 60); do
+            if curl -fs http://127.0.0.1:8000/api/meta > /dev/null && curl -fs http://127.0.0.1:8000/ > /dev/null; then
+              signal 0
+              exit 0
+            fi
+            sleep 2
+          done
+          signal 1
+
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: ShareShot demo
+        PriceClass: PriceClass_200
+        HttpVersion: http2
+        Origins:
+          - Id: app
+            DomainName: !GetAtt Instance.PublicDnsName
+            CustomOriginConfig:
+              HTTPPort: 8000
+              OriginProtocolPolicy: http-only
+        DefaultCacheBehavior:
+          TargetOriginId: app
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+          CachedMethods: [GET, HEAD]
+          Compress: true
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad # Managed-CachingDisabled
+          OriginRequestPolicyId: 216adef6-5c7f-47e4-b989-5492eafa07d3 # Managed-AllViewer (cookies, query, headers)
+        CacheBehaviors:
+          - PathPattern: /assets/*
+            TargetOriginId: app
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD]
+            Compress: true
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6 # Managed-CachingOptimized
+
+Outputs:
+  Url:
+    Description: Public HTTPS address
+    Value: !Sub https://${Distribution.DomainName}
+  InstanceId:
+    Value: !Ref Instance
+  SetupLog:
+    Description: Read the setup log through Session Manager
+    Value: !Sub aws ssm start-session --target ${Instance} --region ${AWS::Region}  (then sudo cat /var/log/shareshot-setup.log)
