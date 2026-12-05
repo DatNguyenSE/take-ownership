@@ -89,6 +89,9 @@ Cart lives in the browser (`localStorage`, per signed-in email), so it survives 
 - [x] Step 19: rewrite `SUBMISSION.md` (URL, sample accounts, extras, what isn't finished, setup).
 - [x] Step 20: write `agentworks-docs/deliver/shareshot-app/code/code-summary.md` (files created and modified, where each FR and R lives).
 
+### Group G: UI revision (added at the user's request after Implementation was presented)
+- [x] Step 21: restyle with the high-end-visual-design skill inside docs/BRAND.md: floating island header, double-bezel photo cards, bento grid, button-in-button arrows, fluid easing, scroll reveal (`components/Reveal.tsx`), redesigned Home, photo page and sign-in. Checked with screenshots at 1440 px and no console errors. Also fixed `npm test` failing while the dev server runs (Vite 8 lock; `--bypass-lock` on the e2e web server).
+
 ## Out of scope
 
 Everything under "Không làm" in requirements.md, and the extras unless time is left.
