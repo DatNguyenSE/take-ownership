@@ -8,8 +8,8 @@ Facts checked on 2026-12-05 (read-only AWS calls): account `631245465018`, regio
 - [x] Step 1: read requirements, architecture and the deploy answers
 - [x] Step 2: map components to AWS services (below)
 - [x] Step 3: questions for each category (below)
-- [ ] Step 4: collect answers
-- [ ] Step 5: write `infrastructure-design.md` and `deployment-architecture.md`
+- [x] Step 4: collect answers
+- [x] Step 5: write `infrastructure-design.md` and `deployment-architecture.md`
 - [ ] Step 6: approval
 
 ## Proposed mapping
@@ -37,7 +37,7 @@ B) Also a second test stack
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (interpreted from chat: "ròi bạn deploy chưa đưa tôi tên miền")
 
 ## Question 2: Compute Infrastructure
 Instance size and scaling?
@@ -48,7 +48,7 @@ B) `t3.micro` to save cost (1 GB memory may be too small to build the frontend)
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (interpreted from chat: "ròi bạn deploy chưa đưa tôi tên miền")
 
 ## Question 3: Storage Infrastructure
 Where do data and uploads live, and what happens to them at the end?
@@ -59,7 +59,7 @@ B) Same, plus an EBS snapshot before deleting
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (interpreted from chat: "ròi bạn deploy chưa đưa tôi tên miền")
 
 ## Question 4: Messaging Infrastructure
 N/A: the app has no queues or background jobs. Nothing to answer.
@@ -73,7 +73,7 @@ B) Open port 80 on the instance directly, no CloudFront (plain HTTP)
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (interpreted from chat: "ròi bạn deploy chưa đưa tôi tên miền")
 
 ## Question 6: Monitoring Infrastructure
 How much monitoring for 2 days?
@@ -84,7 +84,7 @@ B) Also a CloudWatch alarm that emails you if the instance check fails
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (interpreted from chat: "ròi bạn deploy chưa đưa tôi tên miền")
 
 ## Question 7: Shared Infrastructure
 N/A: nothing is shared with other apps; the stack creates its own security group, role and distribution in the default VPC.
@@ -98,7 +98,7 @@ B) Another repo or branch (write it after [Response]:)
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (interpreted from chat: "ròi bạn deploy chưa đưa tôi tên miền")
 
 ## Question 9: Consent to create billable resources
 Create the stack in account `631245465018`, region `ap-southeast-1` (estimated 1 to 2 USD for 2 days; check the AWS price list)?
@@ -109,4 +109,4 @@ B) No. Write the template and the guide only; I run everything myself.
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (interpreted from chat: "ròi bạn deploy chưa đưa tôi tên miền")

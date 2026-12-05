@@ -7,6 +7,10 @@ ShareShot is a site where people share photos and vote for them with ShareCoin, 
 - <Team member 1>
 - <Team member 2>
 
+## Live demo
+
+https://d1bdd8r8jfqkoe.cloudfront.net (AWS, CloudFormation stack `shareshot-demo` in `ap-southeast-1`, online for about 2 days). The sample accounts minh and lan work there with the passwords below; the admin password online is different and stored in AWS SSM. Template: `infra/shareshot.yaml`.
+
 ## Open the app
 
 ```

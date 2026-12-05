@@ -3,7 +3,7 @@
 ## Project Details
 - **Project Kind**: Brownfield
 - **Started On**: 2026-12-05T11:54:18Z
-- **Active Stage**: DELIVER - Infrastructure Design (added mid-flow), waiting for answers in deliver/plans/shareshot-app-infrastructure-design-plan.md
+- **Active Stage**: DELIVER - Infrastructure Design done and deployed (https://d1bdd8r8jfqkoe.cloudfront.net), waiting for approval
 
 ## Workspace Status
 - **Pre-existing Code**: Yes
@@ -48,7 +48,7 @@
 - [x] Functional Design - SKIPPED at the user's request; data model and API are in the implementation plan
 - [ ] Non-Functional Requirements - SKIP
 - [ ] Non-Functional Requirements Design - SKIP
-- [ ] Infrastructure Design - ADDED mid-flow at the user's request (CloudFormation, about 2 days online)
+- [x] Infrastructure Design - ADDED mid-flow; stack shareshot-demo created 2026-12-05, waiting for approval. Delete after about 2 days
 - [x] Implementation - Plan approved at 2026-12-05T16:15Z; all 20 steps done at 2026-12-05T16:30:35Z. Code summary at deliver/shareshot-app/code/code-summary.md. Waiting for approval
 - [ ] Build and Verify - EXECUTE
 
