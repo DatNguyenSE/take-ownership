@@ -129,3 +129,16 @@ không cần bật hai addon Security Essentials và Property Testing không."
 **Context**: DEFINE - Requirements Analysis, Step 6 gate. Security Essentials and Property Testing skipped for the whole workflow by user choice.
 
 ---
+
+## Requirements Analysis - Clarification Answers in Chat
+**Timestamp**: 2026-12-05T14:06:54Z
+**User Message**: "1. giá 1 thôi
+2. cộng vào nhớ là ghi rõ vào product số lượng sharecoin và người mua
+3. không
+4. không
+5. tên nào cũng đc tên đó hợp k
+6. không cần đâu sơ sơ là được"
+**Agent Reply**: "Recorded in requirement-clarification-questions.md: C1 A (every photo 1 ShareCoin), C2 A (coin goes to the seller's balance; the photo page shows the ShareCoin total and the buyers), C3 A (one purchase per account per photo), C4 A (no buying your own photo), C5 Other (name left to the agent; chose the label 'Gian hàng của tôi' because labels are short and Vietnamese), C6 B (valid unique email, non-empty password, no display name). Wrote requirement-clarification-questions-2.md with: how buyers are shown (emails are the only identity), what checkout contains, and recommended answers for the 14 still-empty questions of the first file."
+**Context**: DEFINE - Requirements Analysis, Step 6 gate, round 2.
+
+---

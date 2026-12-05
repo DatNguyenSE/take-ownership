@@ -1,4 +1,4 @@
-# Câu hỏi làm rõ: website trao đổi ảnh bằng ShareCoin
+﻿# Câu hỏi làm rõ: website trao đổi ảnh bằng ShareCoin
 
 Các câu trả lời trong chat lúc 2026-12-05T13:11Z đã được ghi vào `requirement-verification-questions.md`, ở các câu 4, 5, 6, 7, 9, 20 và 21. Những câu dưới đây làm rõ chỗ mâu thuẫn và chỗ chưa rõ trong các câu trả lời đó.
 
@@ -18,7 +18,7 @@ C) Người bán tự đặt giá từ 1 đến 4 ShareCoin, ảnh mẫu cũng t
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (chat 14:06Z: "giá 1 thôi")
 
 ## Chỗ chưa rõ 2: ShareCoin đi đâu sau khi bán
 Bạn viết "khi ảnh bán được cho 1 người thì lưu số sharecoin lại, mục đích để hiển thị số lượt mua". Câu này chưa nói người bán có nhận ShareCoin vào số dư để tiêu tiếp hay không.
@@ -32,7 +32,7 @@ B) Không vào số dư của ai. ShareCoin chỉ được cộng dồn trên �
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A, và trang ảnh ghi rõ tổng ShareCoin đã nhận và người mua (chat 14:06Z: "cộng vào nhớ là ghi rõ vào product số lượng sharecoin và người mua"). Cách hiện người mua: xem vòng 2, câu 1
 
 ## Chỗ chưa rõ 3: Mua lại cùng một ảnh
 Câu 5: ảnh bán được vô số lần. Chưa rõ một tài khoản có được mua cùng một ảnh nhiều lần không. Câu này ảnh hưởng tới số lượt mua.
@@ -46,7 +46,7 @@ B) Bao nhiêu lần cũng được. Lần nào cũng trừ ShareCoin và tăng s
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (chat 14:06Z: "không")
 
 ## Chỗ chưa rõ 4: Mua ảnh của chính mình
 Ai cũng đăng bán được (câu 4), nên người bán có thể gặp ảnh của chính họ trong cửa hàng.
@@ -60,7 +60,7 @@ B) Có, giống mọi ảnh khác
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (chat 14:06Z: "không")
 
 ## Chỗ chưa rõ 5: Tên khu đăng bán
 Bạn viết "phần spacetrade hoặc khu gì đó để đăng bán".
@@ -76,7 +76,7 @@ C) Khu đăng bán
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: X - tên nào cũng được, giao cho agent chọn (chat 14:06Z: "tên nào cũng đc tên đó hợp k"). Agent chọn nhãn "Gian hàng của tôi"
 
 ## Chỗ chưa rõ 6: Quy tắc đăng ký và đăng nhập
 Bạn muốn đăng nhập đơn giản, chỉ cần email đúng dạng và mật khẩu. Dù không bật addon bảo mật, tôi vẫn lưu mật khẩu dạng mã hóa, vì việc này dùng thư viện có sẵn của Python và không làm chậm việc làm app.
@@ -92,4 +92,4 @@ C) Như A, cộng thêm ô tên hiển thị để hiện tên người bán tr�
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: B, không có ô tên hiển thị (chat 14:06Z: "không cần đâu sơ sơ là được")
