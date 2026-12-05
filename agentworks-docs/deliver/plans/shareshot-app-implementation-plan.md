@@ -76,8 +76,8 @@ Cart lives in the browser (`localStorage`, per signed-in email), so it survives 
 - [x] Step 12: `frontend/vite.config.ts` proxy keeps `/api` only. Page title and description in `frontend/index.html`.
 
 ### Group D: seller area and admin (commit "Frontend: my photos, seller area and admin pages")
-- [ ] Step 13: `MyPhotosPage.tsx` ("Ảnh của tôi") and `MyShopPage.tsx` ("Gian hàng của tôi", upload form and sold photos with full buyer emails).
-- [ ] Step 14: `AdminPhotos.tsx`, `AdminPhotoForm.tsx`, `AdminOrders.tsx`, `AdminUsers.tsx`; remove `AdminSessions.tsx`, `AdminSessionForm.tsx`, `AdminRegistrations.tsx`.
+- [x] Step 13: `MyPhotosPage.tsx` ("Ảnh của tôi") and `MyShopPage.tsx` ("Gian hàng của tôi", upload form and sold photos with full buyer emails).
+- [x] Step 14: `AdminPhotos.tsx`, `AdminPhotoForm.tsx`, `AdminOrders.tsx`, `AdminUsers.tsx`; remove `AdminSessions.tsx`, `AdminSessionForm.tsx`, `AdminRegistrations.tsx`. (Done. Admin pages live in `pages/admin/` with an `AdminLayout.tsx` for the tabs. The upload form is shared in `components/UploadForm.tsx`.)
 
 ### Group E: tests (commit "Test: Vitest and Playwright checkout test")
 - [ ] Step 15: `frontend/tests/validation.test.ts` and new `frontend/tests/cart.test.ts`.
