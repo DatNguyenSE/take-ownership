@@ -30,7 +30,9 @@ C) Terraform với cách A
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (chat: "CloudFormation  đi")
+
+Câu 2 và 3 chuyển sang `deliver/plans/shareshot-app-infrastructure-design-plan.md` (câu 8 và 9).
 
 ## Question 2
 Máy EC2 lấy code từ đâu?

@@ -314,3 +314,10 @@ mua cong thuc"
 **Context**: DELIVER - Infrastructure Design (added), waiting for answers.
 
 ---
+## Infrastructure Design - Stage Added
+**Timestamp**: 2026-12-05T18:17:38Z
+**User Message**: "CloudFormation  đi"
+**Agent Reply**: "Recorded Q1 A in deploy-questions-2.md. Added the skipped Infrastructure Design stage (mid-flow change) to execution-plan.md and state.md. Read-only lookups: default VPC vpc-0a9d4f80b37779638, CloudFront origin-facing prefix list pl-31a34658, AL2023 AMI ami-099461df1174192cf. Wrote deliver/plans/shareshot-app-infrastructure-design-plan.md with the component mapping and questions for every category, including source repo and consent to create billable resources. Nothing has been created in AWS."
+**Context**: DELIVER - Infrastructure Design, Step 4 (waiting for answers).
+
+---

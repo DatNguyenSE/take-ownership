@@ -144,8 +144,8 @@ Phase 3: OPERATE
   - **Rationale**: the stack is fixed by docs/TECH_STACK.md, both addons are off, and the few NFRs (hashed passwords, masked emails, upload limits, offline) are already in requirements.md.
 - [ ] Non-Functional Requirements Design - SKIP
   - **Rationale**: Non-Functional Requirements is skipped.
-- [ ] Infrastructure Design - SKIP
-  - **Rationale**: runs on one computer with npm run dev. No cloud resources or deployment.
+- [ ] Infrastructure Design - ADDED (was SKIP)
+  - **Rationale**: first skipped because the app runs on one computer. On 2026-12-05 the user asked to put it online for about 2 days with CloudFormation, so the stage was added (mid-flow change, see audit.md).
 - [ ] Implementation - EXECUTE (ALWAYS)
   - **Rationale**: Planning the implementation and writing the code is needed
 - [ ] Build and Verify - EXECUTE (ALWAYS)
