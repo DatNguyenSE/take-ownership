@@ -16,13 +16,13 @@ backend/
   tests/              pytest
 frontend/
   src/
-    pages/            Home, PhotoPage, CartPage, CheckoutPage, OrderPage, AuthPage, MyPhotosPage, MyShopPage
+    pages/            Home, PhotoPage, LeaderboardPage, CartPage (vote basket), CheckoutPage (cast votes), OrderPage, AuthPage, MyPhotosPage (My votes), MyShopPage (My shots)
     pages/admin/      AdminLayout, AdminPhotos, AdminPhotoForm, AdminOrders, AdminUsers
-    components/       Header, PhotoBits (badge, coins, photo card), UploadForm
+    components/       Header, PhotoBits (badge, coins, rank, photo tile), UploadForm, Reveal
     lib/              cart, session (current user, cart, RequireUser), validation, labels
     api.ts            calls to the backend's JSON API
   tests/              Vitest
-e2e/                  Playwright test for buying photos
+e2e/                  Playwright test for voting
 docs/                 the original challenge brief, stack and brand (read only)
 seed/                 the original shop sample data (read only, not used)
 SUBMISSION.md

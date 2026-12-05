@@ -45,6 +45,15 @@ Removed: `SessionPage.tsx`, `Confirmation.tsx`, `SessionBits.tsx`, `AdminSession
 | FR-12, FR-13, FR-14 | `services.admin_photos`, `update_photo`, `admin_orders`, `admin_users` | `pages/admin/*` |
 | R-1 to R-8 | `rules.py`, `services.checkout`, `db.order_lines` unique constraint | `lib/validation.ts` repeats the form and upload checks |
 
+## Version 2: share and vote, English, leaderboard (Group H, steps 23 to 28)
+
+Commits 50b7c17 (backend), b576f14 (frontend), 1a559e2 (tests) and the docs commit.
+
+- Backend: all messages and categories in English; English sample titles and descriptions; `rules.rank_photos` and `rules.rank_creators` (R-9); `services.leaderboard`; `GET /api/leaderboard`; the photo page returns its `rank`. pytest: 34 tests, including leaderboard order and hidden photos.
+- Frontend: English interface with vote wording (vote basket, cast votes, My shots, My votes); English route slugs; new `pages/LeaderboardPage.tsx` (podium, ranked photos, top creators); home page hero, how-it-works steps and "Top voted" block; `RankBadge` in `PhotoBits.tsx`; vote counts on gallery tiles.
+- Tests: Vitest 10 tests; Playwright votes for two photos and checks the leaderboard order.
+- The leaderboard was checked with screenshots on a throwaway database (port 8020), with no console errors.
+
 ## Deviations from the plan
 
 - `rules.py` and `security.py` were written in Group A, because `db.py` needs them for the sample accounts.
