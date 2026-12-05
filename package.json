@@ -12,6 +12,7 @@
     "dev:api": "uv run python -m backend.serve 8000 --reload",
     "dev:web": "npm run dev -w frontend",
     "seed": "uv run python -m backend.seed",
+    "build": "npm run build -w frontend",
     "test": "npm run test -w frontend && uv run pytest && playwright test"
   },
   "devDependencies": {

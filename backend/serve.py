@@ -1,6 +1,7 @@
 """Start the API. Used by npm run dev and by the e2e test.
 
 SS_RESET_DB=1 resets the database to the sample data before starting (e2e only).
+SS_HOST sets the address to listen on (127.0.0.1 by default; 0.0.0.0 on the demo server).
 """
 
 import os
@@ -19,7 +20,7 @@ def main() -> None:
         dispose_engine()
     uvicorn.run(
         "backend.app.main:app",
-        host="127.0.0.1",
+        host=os.environ.get("SS_HOST", "127.0.0.1"),
         port=port,
         reload=reload,
         reload_dirs=["backend"] if reload else None,

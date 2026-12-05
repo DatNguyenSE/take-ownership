@@ -183,3 +183,11 @@ def test_leaderboard_follows_votes_and_skips_hidden_photos(client):
     board = client.get("/api/leaderboard").json()
     assert pho not in [p["id"] for p in board["photos"]]
     assert board["creators"][0]["votes"] == 0
+
+
+def test_admin_password_can_come_from_the_environment(client, monkeypatch):
+    monkeypatch.setenv("SS_ADMIN_PASSWORD", "a-long-demo-secret")
+    db.reset_db()
+    assert client.post("/api/auth/login", json={"email": "admin@shareshot.vn", "password": "admin123"}).status_code == 401
+    sign_in(client, "admin@shareshot.vn", "a-long-demo-secret")
+    sign_in(client, "minh@shareshot.vn", "minh123")  # only the admin's password changes

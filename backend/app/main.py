@@ -5,10 +5,11 @@ from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI, File, Form, Request, Response, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from . import rules, services
 from .auth import current_user, require_admin, require_user
-from .config import CATEGORIES, TOKEN_COOKIE
+from .config import CATEGORIES, ROOT_DIR, TOKEN_COOKIE
 from .db import init_db
 from .schemas import CheckoutRequest, Credentials, PhotoUpdate
 
@@ -194,3 +195,22 @@ def admin_orders(_admin: dict = Depends(require_admin)):
 @app.get("/api/admin/users")
 def admin_users(_admin: dict = Depends(require_admin)):
     return services.admin_users()
+
+
+# ---------- built frontend (demo server only) ----------
+# When frontend/dist exists (after `npm run build`), the API also serves the site, so one process is enough.
+# In development Vite serves the frontend and this block does nothing.
+
+DIST_DIR = ROOT_DIR / "frontend" / "dist"
+
+if DIST_DIR.is_dir():
+    app.mount("/assets", StaticFiles(directory=DIST_DIR / "assets"), name="assets")
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def frontend(path: str):
+        if path.startswith("api/"):
+            return JSONResponse(status_code=404, content={"detail": "Not found."})
+        file = (DIST_DIR / path).resolve()
+        if path and file.is_file() and DIST_DIR.resolve() in file.parents:
+            return FileResponse(file)
+        return FileResponse(DIST_DIR / "index.html")

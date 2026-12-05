@@ -1,5 +1,6 @@
 """SQLite tables and engine, through SQLAlchemy Core only."""
 
+import os
 import shutil
 from datetime import datetime, timezone
 
@@ -120,6 +121,12 @@ def dispose_engine() -> None:
         _engine = None
 
 
+def _sample_password(user: dict) -> str:
+    """The admin's password can come from SS_ADMIN_PASSWORD, so a public server doesn't use the demo one."""
+    override = os.environ.get("SS_ADMIN_PASSWORD", "")
+    return override if user["is_admin"] and override else user["password"]
+
+
 def _insert_sample(conn) -> None:
     data = sample_data()
     created = now_iso()
@@ -128,7 +135,7 @@ def _insert_sample(conn) -> None:
         result = conn.execute(
             insert(users).values(
                 email=u["email"].lower(),
-                password_hash=hash_password(u["password"]),
+                password_hash=hash_password(_sample_password(u)),
                 balance=START_BALANCE,
                 is_admin=u["is_admin"],
                 created_at=created,
