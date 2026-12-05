@@ -61,6 +61,7 @@
   }
   body {
     @apply bg-page font-sans text-ink antialiased;
+    overflow-x: clip;
   }
   h1,
   h2,
@@ -159,11 +160,31 @@
     @apply shadow-[inset_0_1px_0_var(--color-line)] transition-colors duration-300 hover:bg-[#f7fafa];
   }
 
+  /* Full-width band inside the centered layout (home hero). */
+  .full-bleed {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+  /* Gallery tile details: shown on hover or keyboard focus, always on touch screens. */
+  .tile-info {
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-fluid);
+  }
+  .group:hover .tile-info,
+  .group:focus-visible .tile-info {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .tile-info {
+      opacity: 1;
+    }
+  }
+
   /* Scroll reveal: a heavy fade-up, driven by <Reveal> setting data-visible. */
   .reveal {
     opacity: 0;
-    transform: translateY(2.5rem);
-    filter: blur(6px);
+    transform: translateY(1.5rem);
+    filter: blur(4px);
     transition:
       opacity 0.9s var(--ease-fluid),
       transform 0.9s var(--ease-fluid),

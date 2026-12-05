@@ -18,9 +18,9 @@ import { PhotoPage } from './pages/PhotoPage';
 
 function Layout() {
   return (
-    <div className="mx-auto flex min-h-screen max-w-6xl flex-col px-4 pt-4 pb-10 md:px-6">
+    <div className="flex min-h-screen flex-col">
       <Header />
-      <main id="main" className="flex flex-1 flex-col gap-8 pt-8">
+      <main id="main" className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col gap-12 px-4 pt-8 pb-10 md:px-6">
         <Outlet />
       </main>
       <Footer />
