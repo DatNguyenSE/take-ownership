@@ -80,9 +80,9 @@ Cart lives in the browser (`localStorage`, per signed-in email), so it survives 
 - [x] Step 14: `AdminPhotos.tsx`, `AdminPhotoForm.tsx`, `AdminOrders.tsx`, `AdminUsers.tsx`; remove `AdminSessions.tsx`, `AdminSessionForm.tsx`, `AdminRegistrations.tsx`. (Done. Admin pages live in `pages/admin/` with an `AdminLayout.tsx` for the tabs. The upload form is shared in `components/UploadForm.tsx`.)
 
 ### Group E: tests (commit "Test: Vitest and Playwright checkout test")
-- [ ] Step 15: `frontend/tests/validation.test.ts` and new `frontend/tests/cart.test.ts`.
-- [ ] Step 16: replace `e2e/register.spec.ts` with `e2e/checkout.spec.ts` (sign up, 100 ShareCoin, add two photos, check out, code `SS-…`, balance 98, "Ảnh của tôi" shows both, no console errors). `playwright.config.ts` uses its own database and upload folder.
-- [ ] Step 17: run `npm test` and `npm run typecheck -w frontend`; fix failures.
+- [x] Step 15: `frontend/tests/validation.test.ts` and new `frontend/tests/cart.test.ts`.
+- [x] Step 16: replace `e2e/register.spec.ts` with `e2e/checkout.spec.ts` (sign up, 100 ShareCoin, add two photos, check out, code `SS-…`, balance 98, "Ảnh của tôi" shows both, no console errors). `playwright.config.ts` uses its own database and upload folder.
+- [x] Step 17: run `npm test` and `npm run typecheck -w frontend`; fix failures.
 
 ### Group F: docs (commit "Docs: ShareShot steering, submission and code summary")
 - [ ] Step 18: rewrite `.kiro/steering/product.md`, `tech.md`, `structure.md` for ShareShot. Rename `package.json` and `pyproject.toml` names and descriptions. Remove the unused `lucide-react` dependency.

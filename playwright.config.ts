@@ -1,4 +1,4 @@
-import { defineConfig } from '@playwright/test';
+﻿import { defineConfig } from '@playwright/test';
 
 const API_PORT = 8010;
 const WEB_PORT = 5183;
@@ -17,10 +17,10 @@ export default defineConfig({
   projects: [{ name: 'chrome', use: { channel: 'chrome' } }],
   webServer: [
     {
-      // Own database, reset to the sample data, so the test never touches your data.
+      // Own database and upload folder, reset to the sample data, so the test never touches your data.
       command: `uv run python -m backend.serve ${API_PORT}`,
       url: `http://127.0.0.1:${API_PORT}/api/meta`,
-      env: { TO_DB_PATH: 'e2e/.tmp/e2e.db', TO_RESET_DB: '1' },
+      env: { SS_DB_PATH: 'e2e/.tmp/e2e.db', SS_UPLOAD_DIR: 'e2e/.tmp/uploads', SS_RESET_DB: '1' },
       reuseExistingServer: false,
       timeout: 120_000,
     },
