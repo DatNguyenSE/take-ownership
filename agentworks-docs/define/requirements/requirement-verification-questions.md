@@ -1,4 +1,4 @@
-# Câu hỏi làm rõ yêu cầu: website trao đổi ảnh bằng ShareCoin
+﻿# Câu hỏi làm rõ yêu cầu: website trao đổi ảnh bằng ShareCoin
 
 Ghi chữ cái bạn chọn sau mỗi `[Response]:`. Nếu không có lựa chọn nào hợp, chọn lựa chọn cuối (Other) và viết ý của bạn ngay sau `[Response]:`. Xong thì nhắn "xong" trong chat.
 
@@ -26,7 +26,7 @@ C) SnapCoin
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (đề xuất của agent, người dùng chấp nhận ở vòng 2, câu 3: "A")
 
 ## Question 2
 Website tên là gì?
@@ -39,7 +39,7 @@ C) PhotoSwap
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (đề xuất của agent, người dùng chấp nhận ở vòng 2, câu 3: "A")
 
 ## Question 3
 Site có những thể loại ảnh nào?
@@ -52,7 +52,7 @@ C) 5 thể loại: Vô tri, Thiên nhiên, Văn phòng, Đồ ăn, Đường ph�
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (đề xuất của agent, người dùng chấp nhận ở vòng 2, câu 3: "A")
 
 ---
 
@@ -121,7 +121,7 @@ C) Không có cách nào khác. Tiêu hết 100 ShareCoin là thôi.
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (đề xuất của agent, người dùng chấp nhận ở vòng 2, câu 3: "A")
 
 ---
 
@@ -151,7 +151,7 @@ C) Một số tài khoản thường được đánh dấu là admin
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: B (đề xuất của agent, người dùng chấp nhận ở vòng 2, câu 3: "A")
 
 ---
 
@@ -166,7 +166,7 @@ B) Ai cũng xem được ảnh như nhau. Mua rồi mới có nút tải về v�
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: B (đề xuất của agent, người dùng chấp nhận ở vòng 2, câu 3: "A")
 
 ## Question 12
 Ảnh mới được đưa lên site bằng cách nào?
@@ -179,7 +179,7 @@ C) Không upload. Admin chỉ chọn ảnh đã có trong thư mục ảnh mẫu
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (đề xuất của agent, người dùng chấp nhận ở vòng 2, câu 3: "A")
 
 ## Question 13
 Ảnh mẫu lấy từ đâu? Lưu ý: tôi không lưu được ảnh đính kèm trong chat thành file, nên nếu dùng ảnh của bạn thì bạn cần copy file vào một thư mục trong repo.
@@ -192,7 +192,7 @@ C) Kết hợp: ảnh của bạn cộng ảnh có giấy phép cho đủ số l
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: B (đề xuất của agent, người dùng chấp nhận ở vòng 2, câu 3: "A")
 
 ## Question 14
 Có bao nhiêu ảnh mẫu lúc mới chạy?
@@ -205,7 +205,7 @@ C) 16 ảnh, mỗi thể loại 4 ảnh
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (đề xuất của agent, người dùng chấp nhận ở vòng 2, câu 3: "A")
 
 ## Question 15
 Ảnh mẫu thuộc về ai, tức là ai nhận ShareCoin khi ảnh mẫu được bán?
@@ -216,7 +216,7 @@ B) Chia cho vài tài khoản người bán mẫu, để thấy được ShareCo
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: B (đề xuất của agent, người dùng chấp nhận ở vòng 2, câu 3: "A")
 
 ---
 
@@ -233,7 +233,7 @@ C) Như B, cộng hoàn đơn: trả ShareCoin lại cho người mua và trừ 
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: B (đề xuất của agent, người dùng chấp nhận ở vòng 2, câu 3: "A")
 
 ---
 
@@ -250,7 +250,7 @@ C) Không giới hạn thời gian
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (đề xuất của agent, người dùng chấp nhận ở vòng 2, câu 3: "A")
 
 ## Question 18
 Làm gì với app đăng ký Watch & Build Party đang có?
@@ -261,7 +261,7 @@ B) Giữ app đăng ký chạy song song với app ảnh
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (đề xuất của agent, người dùng chấp nhận ở vòng 2, câu 3: "A")
 
 ## Question 19
 Tài liệu AgentWorks chi tiết đến mức nào?
@@ -272,7 +272,7 @@ B) Balanced: có cả yêu cầu chức năng và phi chức năng, có thiết 
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (đề xuất của agent, người dùng chấp nhận ở vòng 2, câu 3: "A")
 
 ---
 

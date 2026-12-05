@@ -3,7 +3,7 @@
 ## Project Details
 - **Project Kind**: Brownfield
 - **Started On**: 2026-12-05T11:54:18Z
-- **Active Stage**: DEFINE - Requirements Analysis (waiting for answers in requirement-verification-questions.md)
+- **Active Stage**: DEFINE - Requirements Analysis (requirements.md written, waiting for approval)
 
 ## Workspace Status
 - **Pre-existing Code**: Yes
@@ -24,7 +24,9 @@
 ## Stage Tracker
 - [x] Workspace Scan - Completed on 2026-12-05T11:54:18Z
 - [x] Codebase Analysis - Completed on 2026-12-05T12:00:00Z, approved on 2026-12-05T13:05:54Z (the user moved on to the new topic and asked for questions)
-- [ ] Requirements Analysis - In progress. New topic: photo exchange site paid in a site currency (ShareCoin). Questions written to define/requirements/requirement-verification-questions.md, waiting for answers. The morning's requirements.md will be replaced in Step 7.
+- [x] Requirements Analysis - requirements.md written on 2026-12-05T14:10:54Z (Lean), waiting for approval. Topic: ShareShot, photo exchange paid in ShareCoin. All questions in the three question files are answered. The morning's requirements.md was replaced; the old version is in git at d49d4bc.
+- [ ] User Stories - Proposed SKIP (Lean, 90 minutes; requirements.md lists each feature with its checks). The user can choose ADD USER STORIES.
+- [ ] Delivery Planning - Next
 
 ## Addon Configuration
 | Addon | Enabled | Decided At |

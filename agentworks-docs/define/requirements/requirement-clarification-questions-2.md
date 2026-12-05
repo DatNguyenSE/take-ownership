@@ -1,4 +1,4 @@
-# Câu hỏi làm rõ, vòng 2: website trao đổi ảnh bằng ShareCoin
+﻿# Câu hỏi làm rõ, vòng 2: website trao đổi ảnh bằng ShareCoin
 
 Các câu trả lời trong chat lúc 2026-12-05T14:06Z đã được ghi vào `requirement-clarification-questions.md`. Còn 3 việc cần chốt trước khi viết `requirements.md`.
 
@@ -22,7 +22,7 @@ C) Mọi người chỉ thấy tổng ShareCoin. Danh sách người mua chỉ n
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (chat: "ok", hiểu là đồng ý với đề xuất A)
 
 ## Chỗ chưa rõ 2: Trang thanh toán
 Đề gốc bắt khách nhập họ tên, số điện thoại, email, địa chỉ. Ở đây người mua đã đăng nhập và ảnh là ảnh số, nên không cần địa chỉ.
@@ -36,7 +36,7 @@ B) Như A, cộng một ô ghi chú không bắt buộc
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (chat: "ok", hiểu là đồng ý với lựa chọn A)
 
 ## Câu 3: 14 câu còn trống trong file đầu
 Trong `requirement-verification-questions.md` còn trống các câu 1, 2, 3, 8, 10 đến 19. Để bạn đỡ phải trả lời từng câu, đây là lựa chọn tôi đề xuất:
@@ -69,4 +69,4 @@ C) Không, tôi tự trả lời trong `requirement-verification-questions.md`
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (chat: "A")
