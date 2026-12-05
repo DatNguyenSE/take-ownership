@@ -3,7 +3,7 @@
 ## Project Details
 - **Project Kind**: Brownfield
 - **Started On**: 2026-12-05T11:54:18Z
-- **Active Stage**: DELIVER - Implementation complete, waiting for approval
+- **Active Stage**: DEFINE - Requirements Analysis (change: English, share and vote, leaderboard), waiting for answers in change-share-vote-questions.md
 
 ## Workspace Status
 - **Pre-existing Code**: Yes

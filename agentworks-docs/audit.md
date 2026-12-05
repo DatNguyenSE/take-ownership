@@ -267,3 +267,22 @@ không cần bật hai addon Security Essentials và Property Testing không."
 **Context**: DELIVER - Implementation approval gate after revision 2.
 
 ---
+## Requirements Change Request
+**Timestamp**: 2026-12-05T17:19:21Z
+**User Message**: "cook -> mua công thức như đi chợ chia theo ngày hôm này mua nhưng món gì -> nguyên liệu -> nâu ăn .
+
+ 
+
+mua cong thuc"
+**Agent Reply**: "(interrupted by the user before a reply)"
+**Context**: DELIVER - Implementation approval gate. Message cut off; asked about it in change-share-vote-questions.md Q1.
+
+---
+
+## Requirements Change Request
+**Timestamp**: 2026-12-05T17:19:21Z
+**User Message**: "đổi sang tiếng anh đi và làm sao cho họ biết là mình đang làm 1 cái NHƯ KÊU SHARE VÀ VOTE ẢNH VẬY CÁI NÀO CAO NHẤT CÓ BẢNG XẾP HẠNG"
+**Agent Reply**: "Mid-flow change to approved requirements (language and concept). Wrote define/requirements/change-share-vote-questions.md with recommended answers: drop the recipe idea, a vote is the existing 1-ShareCoin purchase renamed, keep the cart as a vote basket, leaderboard of photos and creators, everything in English, keep the names. After answers: update requirements.md, the execution plan and the implementation plan, then build."
+**Context**: Back to DEFINE - Requirements Analysis (change). Implementation approval gate is on hold.
+
+---
