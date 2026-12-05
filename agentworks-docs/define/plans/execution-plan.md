@@ -1,5 +1,7 @@
 # Execution Plan: ShareShot
 
+**Change on 2026-12-05 (requirements version 2):** the interface goes to English and the concept becomes sharing and voting with a leaderboard (`define/requirements/change-share-vote-questions.md`, all answers A). Same stages and same single unit; the work is added to the implementation plan as Group H (steps 23 to 28). No stage is added or removed.
+
 Detail level: Lean. This plan replaces the morning's plan for the Watch & Build Party app (kept in git at commit `d49d4bc`).
 
 Inputs: `define/codebase-analysis/` (architecture, component inventory, technology stack, dependencies), `define/requirements/requirements.md` and the three question files with their answers. User Stories did not run.

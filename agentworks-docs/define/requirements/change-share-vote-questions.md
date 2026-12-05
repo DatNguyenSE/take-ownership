@@ -13,7 +13,7 @@ B) Làm trang mua công thức nấu ăn thay cho ShareShot
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (chat: "a HẾT")
 
 ## Question 2
 Một lượt bình chọn (vote) hoạt động thế nào?
@@ -26,7 +26,7 @@ C) Vote miễn phí và bỏ hẳn ShareCoin
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (chat: "a HẾT")
 
 ## Question 3
 Giỏ hàng và thanh toán thì sao? (Thang điểm cho phần này 30 điểm.)
@@ -37,7 +37,7 @@ B) Bỏ giỏ hàng, vote ngay bằng một nút trên trang ảnh (mất điể
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (chat: "a HẾT")
 
 ## Question 4
 Bảng xếp hạng có gì?
@@ -48,7 +48,7 @@ B) Chỉ top ảnh, không có top người đăng
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (chat: "a HẾT")
 
 ## Question 5
 Đổi sang tiếng Anh tới đâu?
@@ -59,7 +59,7 @@ B) Giao diện và thông báo lỗi tiếng Anh, tên và mô tả ảnh mẫu 
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (chat: "a HẾT")
 
 ## Question 6
 Tên gọi giữ như cũ không?
@@ -70,4 +70,4 @@ B) Đổi tên khác (ghi tên sau [Response]:)
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (chat: "a HẾT")
