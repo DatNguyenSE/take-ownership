@@ -1,4 +1,4 @@
-﻿# AgentWorks State Tracking
+# AgentWorks State Tracking
 
 ## Project Details
 - **Project Kind**: Brownfield

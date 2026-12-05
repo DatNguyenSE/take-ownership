@@ -1,4 +1,4 @@
-﻿# Câu hỏi làm rõ: website trao đổi ảnh bằng ShareCoin
+# Câu hỏi làm rõ: website trao đổi ảnh bằng ShareCoin
 
 Các câu trả lời trong chat lúc 2026-12-05T13:11Z đã được ghi vào `requirement-verification-questions.md`, ở các câu 4, 5, 6, 7, 9, 20 và 21. Những câu dưới đây làm rõ chỗ mâu thuẫn và chỗ chưa rõ trong các câu trả lời đó.
 

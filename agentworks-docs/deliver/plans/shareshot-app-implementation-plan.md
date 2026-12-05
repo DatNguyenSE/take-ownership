@@ -1,4 +1,4 @@
-﻿# Implementation Plan: shareshot-app
+# Implementation Plan: shareshot-app
 
 This plan is the single source of truth for Implementation of the one unit, `shareshot-app`. Functional Design was skipped at the user's request, so the data model and the API are fixed here. Requirement IDs (FR, R) refer to `agentworks-docs/define/requirements/requirements.md`. There are no user stories.
 

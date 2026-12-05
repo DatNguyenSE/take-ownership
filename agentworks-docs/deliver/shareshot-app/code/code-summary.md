@@ -1,4 +1,4 @@
-﻿# Code Summary: shareshot-app
+# Code Summary: shareshot-app
 
 Generated from `agentworks-docs/deliver/plans/shareshot-app-implementation-plan.md`, steps 1 to 20, in six commits (a306a42, 3f2311a, fa54765, 6921024, 5d5e544, and the docs commit).
 

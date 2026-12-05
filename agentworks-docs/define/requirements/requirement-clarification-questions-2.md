@@ -1,4 +1,4 @@
-﻿# Câu hỏi làm rõ, vòng 2: website trao đổi ảnh bằng ShareCoin
+# Câu hỏi làm rõ, vòng 2: website trao đổi ảnh bằng ShareCoin
 
 Các câu trả lời trong chat lúc 2026-12-05T14:06Z đã được ghi vào `requirement-clarification-questions.md`. Còn 3 việc cần chốt trước khi viết `requirements.md`.
 

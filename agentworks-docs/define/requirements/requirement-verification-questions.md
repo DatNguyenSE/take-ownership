@@ -1,4 +1,4 @@
-﻿# Câu hỏi làm rõ yêu cầu: website trao đổi ảnh bằng ShareCoin
+# Câu hỏi làm rõ yêu cầu: website trao đổi ảnh bằng ShareCoin
 
 Ghi chữ cái bạn chọn sau mỗi `[Response]:`. Nếu không có lựa chọn nào hợp, chọn lựa chọn cuối (Other) và viết ý của bạn ngay sau `[Response]:`. Xong thì nhắn "xong" trong chat.
 

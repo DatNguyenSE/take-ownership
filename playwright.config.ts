@@ -1,4 +1,4 @@
-﻿import { defineConfig } from '@playwright/test';
+import { defineConfig } from '@playwright/test';
 
 const API_PORT = 8010;
 const WEB_PORT = 5183;

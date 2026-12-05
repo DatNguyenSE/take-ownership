@@ -1,4 +1,4 @@
-﻿[project]
+[project]
 name = "shareshot-backend"
 version = "0.1.0"
 description = "ShareShot backend: photos paid in ShareCoin"
