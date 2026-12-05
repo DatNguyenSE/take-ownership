@@ -246,3 +246,10 @@ không cần bật hai addon Security Essentials và Property Testing không."
 **Context**: DELIVER - Implementation approval gate after revision.
 
 ---
+## Implementation - Revision Request (UI feedback)
+**Timestamp**: 2026-12-05T16:48:33Z
+**User Message**: "ÔI sao bạn style xấu thể"
+**Agent Reply**: "REVISE. Listed the weaknesses I see (duplicate Bánh mì photo at the top, software-like grey blocks, small pale card text, mono font for sellers, cropped portrait photos) and wrote ui-revision-questions.md asking what looks worst, which style to follow, whether to keep docs/BRAND.md, and for reference sites."
+**Context**: DELIVER - Implementation revision, waiting for answers.
+
+---
