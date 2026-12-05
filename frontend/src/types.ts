@@ -25,6 +25,12 @@ export interface Photo {
   hidden: boolean;
   image_url: string;
   buyers?: Buyer[];
+  rank?: number | null;
+}
+
+export interface Leaderboard {
+  photos: (Photo & { rank: number })[];
+  creators: { rank: number; email: string; votes: number; shots: number }[];
 }
 
 export interface Purchase extends Photo {

@@ -10,23 +10,23 @@ export function AdminPhotos() {
   return (
     <>
       <section className="panel p-6">
-        <h1 className="text-2xl font-bold">Ảnh</h1>
+        <h1 className="text-2xl font-bold">Photos</h1>
         {isPending ? (
-          <p className="mt-4 text-ink-soft">Đang tải...</p>
+          <p className="mt-4 text-ink-soft">Loading...</p>
         ) : isError ? (
-          <p className="mt-4">Không tải được danh sách ảnh.</p>
+          <p className="mt-4">Could not load photos.</p>
         ) : (
           <div className="mt-4 overflow-x-auto">
             <table className="table-base">
               <thead>
                 <tr>
-                  <th>Ảnh</th>
-                  <th>Tên</th>
-                  <th>Thể loại</th>
-                  <th>Người bán</th>
-                  <th>Lượt mua</th>
+                  <th>Photo</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Owner</th>
+                  <th>Votes</th>
                   <th>ShareCoin</th>
-                  <th>Trạng thái</th>
+                  <th>Status</th>
                   <th />
                 </tr>
               </thead>
@@ -45,10 +45,10 @@ export function AdminPhotos() {
                     <td>
                       <Coins n={p.coins_earned} />
                     </td>
-                    <td>{p.hidden ? 'Đã ẩn' : 'Đang bán'}</td>
+                    <td>{p.hidden ? 'Hidden' : 'Shown'}</td>
                     <td>
-                      <Link to={`/admin/anh/${p.id}`} className="btn btn-soft btn-sm" data-testid={`admin-photo-edit-${p.id}`}>
-                        Sửa
+                      <Link to={`/admin/photo/${p.id}`} className="btn btn-soft btn-sm" data-testid={`admin-photo-edit-${p.id}`}>
+                        Edit
                       </Link>
                     </td>
                   </tr>
@@ -59,8 +59,8 @@ export function AdminPhotos() {
         )}
       </section>
       <section className="panel p-6">
-        <h2 className="text-xl font-semibold">Thêm ảnh</h2>
-        <p className="mt-1 text-sm text-ink-soft">Ảnh do admin thêm có người bán là tài khoản admin.</p>
+        <h2 className="text-xl font-semibold">Add a photo</h2>
+        <p className="mt-1 text-sm text-ink-soft">Photos added here are owned by the admin account.</p>
         <div className="mt-4">
           <UploadForm send={api.admin.upload} />
         </div>

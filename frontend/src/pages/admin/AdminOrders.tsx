@@ -8,23 +8,23 @@ export function AdminOrders() {
 
   return (
     <section className="panel p-6">
-      <h1 className="text-2xl font-bold">Đơn hàng</h1>
+      <h1 className="text-2xl font-bold">Vote orders</h1>
       {isPending ? (
-        <p className="mt-4 text-ink-soft">Đang tải...</p>
+        <p className="mt-4 text-ink-soft">Loading...</p>
       ) : isError ? (
-        <p className="mt-4">Không tải được đơn hàng.</p>
+        <p className="mt-4">Could not load vote orders.</p>
       ) : data.length === 0 ? (
-        <p className="mt-4 text-ink-soft">Chưa có đơn hàng nào.</p>
+        <p className="mt-4 text-ink-soft">No votes yet.</p>
       ) : (
         <div className="mt-4 overflow-x-auto">
           <table className="table-base">
             <thead>
               <tr>
-                <th>Mã đơn</th>
-                <th>Người mua</th>
-                <th>Số ảnh</th>
-                <th>Tổng</th>
-                <th>Ngày tạo</th>
+                <th>Code</th>
+                <th>Voter</th>
+                <th>Photos</th>
+                <th>Total</th>
+                <th>Date</th>
               </tr>
             </thead>
             <tbody>

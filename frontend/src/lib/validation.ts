@@ -6,23 +6,23 @@ export const credentialsSchema = z.object({
   email: z
     .string()
     .trim()
-    .min(1, 'Vui lòng nhập email')
-    .regex(/^[^@\s]+@[^@\s]+\.[^@\s]+$/, 'Email theo dạng ten@domain.com'),
-  password: z.string().refine((v) => v.trim().length > 0, 'Vui lòng nhập mật khẩu'),
+    .min(1, 'Please enter your email')
+    .regex(/^[^@\s]+@[^@\s]+\.[^@\s]+$/, 'Use an email like name@domain.com'),
+  password: z.string().refine((v) => v.trim().length > 0, 'Please enter a password'),
 });
 export type CredentialsForm = z.infer<typeof credentialsSchema>;
 
 export const photoSchema = z.object({
-  title: z.string().trim().min(1, 'Vui lòng nhập tên ảnh'),
-  category: z.enum(['vo-tri', 'thien-nhien', 'van-phong', 'do-an'], 'Chọn một thể loại'),
+  title: z.string().trim().min(1, 'Please enter a title'),
+  category: z.enum(['vo-tri', 'thien-nhien', 'van-phong', 'do-an'], 'Choose a category'),
   description: z.string(),
 });
 export type PhotoForm = z.infer<typeof photoSchema>;
 
 /** Same checks as the server: a JPG or PNG of at most 5 MB. Returns an error message or null. */
 export function checkImageFile(file: File | undefined | null): string | null {
-  if (!file) return 'Vui lòng chọn một file ảnh.';
-  if (!['image/jpeg', 'image/png'].includes(file.type)) return 'Chỉ nhận ảnh JPG hoặc PNG.';
-  if (file.size > MAX_UPLOAD_BYTES) return 'Ảnh tối đa 5 MB.';
+  if (!file) return 'Please choose an image file.';
+  if (!['image/jpeg', 'image/png'].includes(file.type)) return 'Only JPG or PNG images are accepted.';
+  if (file.size > MAX_UPLOAD_BYTES) return 'Images can be 5 MB at most.';
   return null;
 }

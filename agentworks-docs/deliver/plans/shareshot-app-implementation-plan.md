@@ -97,8 +97,8 @@ Cart lives in the browser (`localStorage`, per signed-in email), so it survives 
 ### Group H: share and vote, English, leaderboard (requirements version 2)
 - [x] Step 23: backend in English: messages in `rules.py`, `schemas.py`, `services.py`, `auth.py`; categories Objects, Nature, Office, Food in `config.py`; English titles and descriptions in `sample_data.json`; `seed.py` message.
 - [x] Step 24: leaderboard: `rules.rank_photos` and `rules.rank_creators` (pure, R-9), `services.leaderboard`, `GET /api/leaderboard`, and the photo's rank in `GET /api/photos/{id}`. Update pytest for the English messages and add leaderboard tests.
-- [ ] Step 25: frontend in English with vote wording: labels, validation, header (Explore, Leaderboard, My shots, My votes, Admin, Basket), all pages, `index.html` (`lang="en"`).
-- [ ] Step 26: `LeaderboardPage.tsx` (top photos with medals, top creators) and the "Top voted" block on Home; hero copy that says share and vote.
+- [x] Step 25: frontend in English with vote wording: labels, validation, header (Explore, Leaderboard, My shots, My votes, Admin, Basket), all pages, `index.html` (`lang="en"`). (Done. Routes also moved to English slugs: `/photo/:id`, `/basket`, `/vote`, `/votes/:code`, `/sign-in`, `/sign-up`, `/my-shots`, `/my-votes`, `/leaderboard`, `/admin/votes`, `/admin/accounts`. Steps 25 and 26 share one commit because the home page uses the leaderboard API.)
+- [x] Step 26: `LeaderboardPage.tsx` (top photos with medals, top creators) and the "Top voted" block on Home; hero copy that says share and vote.
 - [ ] Step 27: Vitest and the Playwright test in English; the e2e also checks the leaderboard after voting. Run `npm test` and the type check.
 - [ ] Step 28: steering, `SUBMISSION.md` and the code summary in English for version 2.
 

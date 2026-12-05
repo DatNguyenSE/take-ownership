@@ -44,27 +44,27 @@ export function AdminPhotoForm() {
     },
   });
 
-  if (isPending) return <p className="text-ink-soft">Đang tải...</p>;
-  if (!photo) return <p className="panel p-6">Không tìm thấy ảnh này.</p>;
+  if (isPending) return <p className="text-ink-soft">Loading...</p>;
+  if (!photo) return <p className="panel p-6">This photo was not found.</p>;
 
   return (
     <section className="panel mx-auto w-full max-w-2xl p-8">
       <Link to="/admin" className="text-sm font-semibold text-cerulean-ink">
-        ← Ảnh
+        ← Photos
       </Link>
-      <h1 className="mt-3 text-2xl font-bold">Sửa ảnh</h1>
+      <h1 className="mt-3 text-2xl font-bold">Edit photo</h1>
       <img src={photo.image_url} alt="" className="mt-4 max-h-64 rounded-2xl object-cover" />
       <form className="mt-6 grid gap-4" noValidate onSubmit={handleSubmit((v) => mutation.mutate(v))}>
         <div>
           <label htmlFor="edit-title" className="field-label">
-            Tên ảnh
+            Title
           </label>
           <input id="edit-title" className="input" aria-invalid={errors.title ? true : undefined} {...register('title')} />
           {errors.title && <p className="field-error">{errors.title.message}</p>}
         </div>
         <div>
           <label htmlFor="edit-category" className="field-label">
-            Thể loại
+            Category
           </label>
           <select id="edit-category" className="select min-h-12 w-full" {...register('category')}>
             {CATEGORIES.map((c) => (
@@ -76,20 +76,20 @@ export function AdminPhotoForm() {
         </div>
         <div>
           <label htmlFor="edit-description" className="field-label">
-            Mô tả
+            Description
           </label>
           <textarea id="edit-description" className="input min-h-24" {...register('description')} />
         </div>
         <label className="flex items-center gap-3 text-sm font-semibold">
           <input type="checkbox" className="size-5" checked={hidden} onChange={(e) => setHidden(e.target.checked)} data-testid="edit-hidden-checkbox" />
-          Ẩn ảnh khỏi cửa hàng (người đã mua vẫn tải về được)
+          Hide from Explore and the leaderboard (voters can still download it)
         </label>
         <div className="flex gap-3">
           <button type="submit" className="btn btn-primary" disabled={mutation.isPending} data-testid="edit-submit-button">
-            Lưu thay đổi
+            Save changes
           </button>
           <Link to="/admin" className="btn btn-soft">
-            Hủy
+            Cancel
           </Link>
         </div>
       </form>

@@ -9,17 +9,17 @@ export function MyPhotosPage() {
 
   return (
     <section className="panel p-8">
-      <h1 className="text-2xl font-bold">Ảnh của tôi</h1>
-      <p className="mt-1 text-sm text-ink-soft">Những ảnh bạn đã mua, mới nhất trước.</p>
+      <h1 className="text-2xl font-bold">My votes</h1>
+      <p className="mt-1 text-sm text-ink-soft">Photos you voted for, newest first. You can download each one.</p>
       {isPending ? (
-        <p className="mt-4 text-ink-soft">Đang tải...</p>
+        <p className="mt-4 text-ink-soft">Loading...</p>
       ) : isError ? (
-        <p className="mt-4">Không tải được ảnh đã mua.</p>
+        <p className="mt-4">Could not load your votes.</p>
       ) : data.length === 0 ? (
         <p className="mt-4 text-ink-soft">
-          Bạn chưa mua ảnh nào.{' '}
+          You haven't voted yet.{' '}
           <Link to="/" className="font-semibold underline">
-            Xem cửa hàng
+            Explore photos
           </Link>
         </p>
       ) : (
@@ -32,12 +32,12 @@ export function MyPhotosPage() {
                   <CategoryBadge id={p.category} label={p.category_label} />
                   <span className="font-mono text-xs text-ink-soft">{p.order_code}</span>
                 </div>
-                <Link to={`/anh/${p.id}`} className="font-semibold">
+                <Link to={`/photo/${p.id}`} className="font-semibold">
                   {p.title}
                 </Link>
-                <p className="text-xs text-ink-soft">Mua lúc {formatDate(p.bought_at)}</p>
+                <p className="text-xs text-ink-soft">Voted on {formatDate(p.bought_at)}</p>
                 <a href={downloadUrl(p.id)} className="btn btn-dark btn-sm">
-                  Tải về
+                  Download
                 </a>
               </div>
             </li>

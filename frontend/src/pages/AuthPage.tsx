@@ -46,23 +46,23 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
         <span className="eyebrow-tag bg-white/10 text-mist">ShareShot</span>
         <div>
           <p className="text-4xl leading-tight font-semibold md:text-5xl">
-            {isRegister ? 'Bắt đầu với 100 ' : 'Chào mừng trở lại với '}
+            {isRegister ? 'Start with 100 ' : 'Welcome back to '}
             <span className="font-serif font-normal text-sea italic">ShareCoin</span>
             .
           </p>
           <ul className="mt-8 grid gap-3 text-mist">
-            <li>Mỗi ảnh giá 1 ShareCoin, mua một lần là của bạn.</li>
-            <li>Đăng bán ảnh của bạn, mỗi lượt mua cộng 1 ShareCoin.</li>
-            <li>Tải ảnh đã mua bất cứ lúc nào trong "Ảnh của tôi".</li>
+            <li>Share your photos and let people vote for them.</li>
+            <li>A vote costs 1 ShareCoin and goes to the photo's owner.</li>
+            <li>The most voted shots lead the leaderboard.</li>
           </ul>
         </div>
-        <p className="text-sm text-mist/80">ShareCoin chỉ dùng trong ShareShot, không phải tiền thật.</p>
+        <p className="text-sm text-mist/80">ShareCoin only works on ShareShot. It is not real money.</p>
       </Reveal>
     <Reveal delay={100} className="shell lg:col-span-6">
     <section className="core h-full p-8 md:p-12">
-      <span className="eyebrow-tag">{isRegister ? 'Tài khoản mới' : 'Tài khoản'}</span>
-      <h1 className="mt-4 text-3xl font-semibold">{isRegister ? 'Đăng ký' : 'Đăng nhập'}</h1>
-      {isRegister && <p className="mt-1 text-sm text-ink-soft">Tài khoản mới được tặng 100 ShareCoin.</p>}
+      <span className="eyebrow-tag">{isRegister ? 'New account' : 'Account'}</span>
+      <h1 className="mt-4 text-3xl font-semibold">{isRegister ? 'Sign up' : 'Sign in'}</h1>
+      {isRegister && <p className="mt-1 text-sm text-ink-soft">New accounts get 100 ShareCoin to vote with.</p>}
       <form className="mt-6 grid gap-4" noValidate onSubmit={handleSubmit((v) => mutation.mutate(v))}>
         <div>
           <label htmlFor="auth-email" className="field-label">
@@ -81,7 +81,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
         </div>
         <div>
           <label htmlFor="auth-password" className="field-label">
-            Mật khẩu
+            Password
           </label>
           <input
             id="auth-password"
@@ -100,14 +100,14 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
           </p>
         )}
         <button type="submit" className="btn btn-primary btn-lg justify-between" disabled={mutation.isPending} data-testid="auth-submit-button">
-          {isRegister ? 'Tạo tài khoản' : 'Đăng nhập'}
+          {isRegister ? 'Create account' : 'Sign in'}
           <ArrowIcon glyph="→" />
         </button>
       </form>
       <p className="mt-4 text-sm text-ink-soft">
-        {isRegister ? 'Đã có tài khoản? ' : 'Chưa có tài khoản? '}
-        <Link to={`${isRegister ? '/dang-nhap' : '/dang-ky'}?next=${encodeURIComponent(next)}`} className="font-semibold underline">
-          {isRegister ? 'Đăng nhập' : 'Đăng ký'}
+        {isRegister ? 'Already have an account? ' : 'New here? '}
+        <Link to={`${isRegister ? '/sign-in' : '/sign-up'}?next=${encodeURIComponent(next)}`} className="font-semibold underline">
+          {isRegister ? 'Sign in' : 'Sign up'}
         </Link>
       </p>
     </section>

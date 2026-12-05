@@ -58,8 +58,8 @@ export function useCart(): CartValue {
 export function RequireUser({ admin = false, children }: { admin?: boolean; children: ReactNode }) {
   const { data: me, isPending } = useMe();
   const location = useLocation();
-  if (isPending) return <p className="text-ink-soft">Đang tải...</p>;
-  if (!me) return <Navigate to={`/dang-nhap?next=${encodeURIComponent(location.pathname)}`} replace />;
-  if (admin && !me.is_admin) return <p className="panel p-6">Bạn không có quyền xem trang này.</p>;
+  if (isPending) return <p className="text-ink-soft">Loading...</p>;
+  if (!me) return <Navigate to={`/sign-in?next=${encodeURIComponent(location.pathname)}`} replace />;
+  if (admin && !me.is_admin) return <p className="panel p-6">You don't have access to this page.</p>;
   return <>{children}</>;
 }

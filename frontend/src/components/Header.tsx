@@ -13,7 +13,7 @@ const navClass = ({ isActive }: { isActive: boolean }) =>
 
 function Logo() {
   return (
-    <Link to="/" className="group flex items-center gap-2.5" aria-label="ShareShot, về cửa hàng">
+    <Link to="/" className="group flex items-center gap-2.5" aria-label="ShareShot home">
       <span className="relative grid size-9 place-items-center rounded-xl bg-midnight transition-transform duration-700 ease-fluid group-hover:-rotate-6">
         <span className="size-3 rounded-full bg-sea" />
         <span className="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-marigold" />
@@ -41,21 +41,24 @@ export function Header() {
       <div className="mx-auto flex min-h-16 max-w-[1400px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2 md:px-6">
         <div className="flex flex-wrap items-center gap-6">
           <Logo />
-          <nav className="flex flex-wrap items-center gap-1" aria-label="Chính">
+          <nav className="flex flex-wrap items-center gap-1" aria-label="Main">
             <NavLink to="/" end className={navClass}>
-              Cửa hàng
+              Explore
+            </NavLink>
+            <NavLink to="/leaderboard" className={navClass} data-testid="header-leaderboard-link">
+              Leaderboard
             </NavLink>
             {me && (
               <>
-                <NavLink to="/gian-hang" className={navClass}>
-                  Gian hàng của tôi
+                <NavLink to="/my-shots" className={navClass}>
+                  My shots
                 </NavLink>
-                <NavLink to="/anh-cua-toi" className={navClass}>
-                  Ảnh của tôi
+                <NavLink to="/my-votes" className={navClass}>
+                  My votes
                 </NavLink>
                 {me.is_admin && (
                   <NavLink to="/admin" className={navClass}>
-                    Quản trị
+                    Admin
                   </NavLink>
                 )}
               </>
@@ -64,7 +67,7 @@ export function Header() {
         </div>
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <NavLink
-            to="/gio-hang"
+            to="/basket"
             className={({ isActive }) =>
               clsx(
                 'inline-flex items-center gap-2 rounded-full px-3 py-2 font-semibold transition-colors duration-500 ease-fluid',
@@ -73,7 +76,7 @@ export function Header() {
             }
             data-testid="header-cart-link"
           >
-            Giỏ hàng
+            Vote basket
             <span className="grid min-w-6 place-items-center rounded-full bg-marigold px-1.5 py-0.5 font-mono text-xs text-midnight" data-testid="header-cart-count">
               {ids.length}
             </span>
@@ -87,16 +90,16 @@ export function Header() {
                 {me.email}
               </span>
               <button type="button" className="btn btn-soft btn-sm" onClick={() => logout.mutate()} data-testid="header-logout-button">
-                Đăng xuất
+                Sign out
               </button>
             </>
           ) : (
             <>
-              <Link to="/dang-nhap" className="btn btn-soft btn-sm" data-testid="header-login-link">
-                Đăng nhập
+              <Link to="/sign-in" className="btn btn-soft btn-sm" data-testid="header-login-link">
+                Sign in
               </Link>
-              <Link to="/dang-ky" className="btn btn-dark btn-sm" data-testid="header-register-link">
-                Đăng ký nhận 100 ShareCoin
+              <Link to="/sign-up" className="btn btn-dark btn-sm" data-testid="header-register-link">
+                Sign up for 100 ShareCoin
               </Link>
             </>
           )}
@@ -111,9 +114,9 @@ export function Footer() {
     <footer className="mt-20 bg-deep text-mist">
       <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm md:px-6">
         <span>
-          <span className="font-semibold text-white">ShareShot</span> là cửa hàng mô phỏng. ShareCoin không phải tiền thật.
+          <span className="font-semibold text-white">ShareShot</span> is a demo. ShareCoin is not real money.
         </span>
-        <span>Ảnh mẫu từ Wikimedia Commons, ghi công trong backend/sample_images/CREDITS.md.</span>
+        <span>Sample photos from Wikimedia Commons, credited in backend/sample_images/CREDITS.md.</span>
       </div>
     </footer>
   );

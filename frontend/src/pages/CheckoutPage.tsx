@@ -18,27 +18,27 @@ export function CheckoutPage() {
     onSuccess: (order) => {
       cart.clear();
       void queryClient.invalidateQueries();
-      navigate(`/don-hang/${order.code}`);
+      navigate(`/votes/${order.code}`);
     },
     onError: () => {
       void queryClient.invalidateQueries();
     },
   });
 
-  if (!me || isPending) return <p className="text-ink-soft">Đang tải...</p>;
+  if (!me || isPending) return <p className="text-ink-soft">Loading...</p>;
   if (photos.length === 0)
     return (
       <p className="panel p-6">
-        Giỏ hàng đang trống.{' '}
+        Your vote basket is empty.{' '}
         <Link to="/" className="font-semibold underline">
-          Xem ảnh
+          Explore photos
         </Link>
       </p>
     );
 
   return (
     <section className="panel mx-auto w-full max-w-xl p-8">
-      <h1 className="text-2xl font-bold">Thanh toán</h1>
+      <h1 className="text-2xl font-bold">Cast your votes</h1>
       <ul className="mt-4 grid gap-2 text-sm">
         {photos.map((p) => (
           <li key={p.id} className="flex justify-between">
@@ -49,19 +49,19 @@ export function CheckoutPage() {
       </ul>
       <dl className="mt-6 grid gap-2 rounded-2xl bg-sunk p-5 text-sm">
         <div className="flex justify-between font-semibold">
-          <dt>Tổng</dt>
+          <dt>Total</dt>
           <dd data-testid="checkout-total">
             <Coins n={total} />
           </dd>
         </div>
         <div className="flex justify-between">
-          <dt>Số dư hiện tại</dt>
+          <dt>Balance now</dt>
           <dd>
             <Coins n={me.balance} />
           </dd>
         </div>
         <div className="flex justify-between">
-          <dt>Số dư sau khi mua</dt>
+          <dt>Balance after voting</dt>
           <dd data-testid="checkout-balance-after">
             <Coins n={me.balance - total} />
           </dd>
@@ -79,7 +79,7 @@ export function CheckoutPage() {
         onClick={() => mutation.mutate()}
         data-testid="checkout-submit-button"
       >
-        {mutation.isPending ? 'Đang thanh toán...' : 'Thanh toán'}
+        {mutation.isPending ? 'Casting votes...' : 'Cast votes'}
       </button>
     </section>
   );

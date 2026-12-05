@@ -1,4 +1,4 @@
-import type { AdminOrder, AdminUser, Me, MyPhotos, Order, Photo, PhotoEdit, Purchase } from './types';
+import type { AdminOrder, AdminUser, Leaderboard, Me, MyPhotos, Order, Photo, PhotoEdit, Purchase } from './types';
 
 export class ApiError extends Error {
   constructor(
@@ -19,7 +19,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   });
   const body = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new ApiError(res.status, body.detail ?? 'Có lỗi xảy ra, vui lòng thử lại.', body.errors ?? {});
+    throw new ApiError(res.status, body.detail ?? 'Something went wrong. Please try again.', body.errors ?? {});
   }
   return body as T;
 }
@@ -56,6 +56,7 @@ export const api = {
     const qs = params.toString();
     return request<Photo[]>(`/api/photos${qs ? `?${qs}` : ''}`);
   },
+  leaderboard: () => request<Leaderboard>('/api/leaderboard'),
   photo: (id: string | number) => request<Photo>(`/api/photos/${id}`),
   checkout: (photo_ids: number[]) => request<Order>('/api/checkout', json('POST', { photo_ids })),
   order: (code: string) => request<Order>(`/api/orders/${encodeURIComponent(code)}`),

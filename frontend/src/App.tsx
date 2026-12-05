@@ -11,6 +11,7 @@ import { AuthPage } from './pages/AuthPage';
 import { CartPage } from './pages/CartPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { Home } from './pages/Home';
+import { LeaderboardPage } from './pages/LeaderboardPage';
 import { MyPhotosPage } from './pages/MyPhotosPage';
 import { MyShopPage } from './pages/MyShopPage';
 import { OrderPage } from './pages/OrderPage';
@@ -31,9 +32,9 @@ function Layout() {
 function NotFound() {
   return (
     <p className="panel p-6">
-      Không có trang này.{' '}
+      This page does not exist.{' '}
       <Link to="/" className="font-semibold underline">
-        Về cửa hàng
+        Back to Explore
       </Link>
     </p>
   );
@@ -54,19 +55,20 @@ export function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="anh/:id" element={<PhotoPage />} />
-          <Route path="gio-hang" element={<CartPage />} />
-          <Route path="thanh-toan" element={<RequireUser><CheckoutPage /></RequireUser>} />
-          <Route path="don-hang/:code" element={<RequireUser><OrderPage /></RequireUser>} />
-          <Route path="dang-nhap" element={<AuthPage mode="login" />} />
-          <Route path="dang-ky" element={<AuthPage mode="register" />} />
-          <Route path="anh-cua-toi" element={<RequireUser><MyPhotosPage /></RequireUser>} />
-          <Route path="gian-hang" element={<RequireUser><MyShopPage /></RequireUser>} />
+          <Route path="photo/:id" element={<PhotoPage />} />
+          <Route path="leaderboard" element={<LeaderboardPage />} />
+          <Route path="basket" element={<CartPage />} />
+          <Route path="vote" element={<RequireUser><CheckoutPage /></RequireUser>} />
+          <Route path="votes/:code" element={<RequireUser><OrderPage /></RequireUser>} />
+          <Route path="sign-in" element={<AuthPage mode="login" />} />
+          <Route path="sign-up" element={<AuthPage mode="register" />} />
+          <Route path="my-votes" element={<RequireUser><MyPhotosPage /></RequireUser>} />
+          <Route path="my-shots" element={<RequireUser><MyShopPage /></RequireUser>} />
           <Route path="admin" element={<AdminLayout />}>
             <Route index element={<AdminPhotos />} />
-            <Route path="anh/:id" element={<AdminPhotoForm />} />
-            <Route path="don-hang" element={<AdminOrders />} />
-            <Route path="tai-khoan" element={<AdminUsers />} />
+            <Route path="photo/:id" element={<AdminPhotoForm />} />
+            <Route path="votes" element={<AdminOrders />} />
+            <Route path="accounts" element={<AdminUsers />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Route>
