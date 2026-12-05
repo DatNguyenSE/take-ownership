@@ -92,6 +92,8 @@ Cart lives in the browser (`localStorage`, per signed-in email), so it survives 
 ### Group G: UI revision (added at the user's request after Implementation was presented)
 - [x] Step 21: restyle with the high-end-visual-design skill inside docs/BRAND.md: floating island header, double-bezel photo cards, bento grid, button-in-button arrows, fluid easing, scroll reveal (`components/Reveal.tsx`), redesigned Home, photo page and sign-in. Checked with screenshots at 1440 px and no console errors. Also fixed `npm test` failing while the dev server runs (Vite 8 lock; `--bypass-lock` on the e2e web server).
 
+- [x] Step 22: second UI revision after the user found step 21 ugly and pointed to istockphoto.com/vi: full-width header and footer, full-width photo hero with a large search bar and popular searches, category tiles with photos, gallery that keeps each photo's proportions (CSS columns) with details on hover. BRAND.md kept. Screenshots checked, no console errors, all tests pass.
+
 ## Out of scope
 
 Everything under "Không làm" in requirements.md, and the extras unless time is left.

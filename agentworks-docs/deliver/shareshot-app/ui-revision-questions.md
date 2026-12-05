@@ -24,7 +24,7 @@ E) Cả trang nhìn chung không có cảm giác "cao cấp"
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: Không trả lời riêng. Agent hiểu là E, nhìn chung chưa đạt so với trang mẫu
 
 ## Question 2
 Bạn muốn ShareShot giống phong cách nào?
@@ -39,7 +39,7 @@ D) Trẻ trung, nhiều màu: dùng mạnh Sea Green, Marigold, Coral cho các k
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: X - giống iStock (chat: "https://www.istockphoto.com/vi nè kiểu nó cũng phải như vậy.."): ảnh nền lớn với ô tìm kiếm to ở đầu trang, ô thể loại có ảnh, lưới ảnh theo tỉ lệ thật, thông tin hiện khi rê chuột
 
 ## Question 3
 Giữ đúng `docs/BRAND.md` (màu, font, panel không viền, ít gradient) không? Tiêu chí thành công số 8 chấm phần này.
@@ -50,14 +50,14 @@ B) Được phá BRAND.md nếu đẹp hơn, chấp nhận mất điểm tiêu c
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: Không trả lời. Agent giữ A (đúng BRAND.md) để không mất tiêu chí 8; người dùng có thể đổi
 
 ## Question 4
 Có trang web nào bạn thấy đẹp và muốn giống không?
 
 A) Không, bạn chọn giúp
 
-B) Có, tôi ghi link sau [Response]:
+B) Có, tôi ghi link sau [Response]: B - https://www.istockphoto.com/vi
 
 X) Other (please describe after [Response]: tag below)
 

@@ -253,3 +253,17 @@ không cần bật hai addon Security Essentials và Property Testing không."
 **Context**: DELIVER - Implementation revision, waiting for answers.
 
 ---
+## Implementation - UI Reference
+**Timestamp**: 2026-12-05T16:51:04Z
+**User Message**: "https://www.istockphoto.com/vi nè kiểu nó cũng phải như vậy.."
+**Agent Reply**: "Recorded the link as Q4 B and the style for Q2. The site could not be fetched (no readable content), so the layout follows iStock's known home page: full-width photo hero with a large search bar and popular searches, category tiles with photos, a gallery that keeps each photo's real proportions, details on hover. Q1 and Q3 were not answered; assumed keeping docs/BRAND.md (criterion 8) and said so."
+**Context**: DELIVER - Implementation revision (UI), round 2.
+
+---
+## Implementation - UI Revision 2 Complete and Approval Prompt
+**Timestamp**: 2026-12-05T16:55:49Z
+**User Message**: "(waiting for the user)"
+**Agent Reply**: "iStock-style redesign done: full-width header and footer, photo hero (Vịnh Hạ Long) with large search, category select and popular searches, category tiles, proportional gallery with hover details. Vitest 9, pytest 31 and Playwright 1 pass; no console errors in screenshots. Options: REVISE, or PROCEED TO NEXT STAGE (Build and Verify)."
+**Context**: DELIVER - Implementation approval gate after revision 2.
+
+---

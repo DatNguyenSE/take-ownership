@@ -1,80 +1,134 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import clsx from 'clsx';
-import { useState } from 'react';
-import { Link } from 'react-router';
+import { useState, type FormEvent } from 'react';
 import { api } from '../api';
-import { ArrowIcon, PhotoCard } from '../components/PhotoBits';
+import { PhotoCard } from '../components/PhotoBits';
 import { Reveal } from '../components/Reveal';
 import { CATEGORIES } from '../lib/labels';
-import { useMe } from '../lib/session';
+import type { Photo } from '../types';
 
-function Hero() {
-  const { data: me } = useMe();
-  const { data: all } = useQuery({ queryKey: ['photos', '', ''], queryFn: () => api.photos() });
-  const featured = [...(all ?? [])].sort((a, b) => b.coins_earned - a.coins_earned)[0];
+const POPULAR = ['Phở', 'Hạ Long', 'Văn phòng', 'Sen', 'Đồng hồ'];
+
+function scrollToGallery() {
+  document.getElementById('thu-vien')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function Hero({
+  all,
+  q,
+  setQ,
+  category,
+  setCategory,
+}: {
+  all: Photo[];
+  q: string;
+  setQ: (v: string) => void;
+  category: string;
+  setCategory: (v: string) => void;
+}) {
+  const backdrop = all.find((p) => p.title === 'Vịnh Hạ Long') ?? all.find((p) => p.category === 'thien-nhien') ?? all[0];
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    scrollToGallery();
+  };
 
   return (
-    <section className="grid gap-5 lg:grid-cols-12">
-      <Reveal className="panel flex flex-col justify-between gap-10 p-8 md:p-12 lg:col-span-7">
-        <span className="eyebrow-tag">
-          <span className="size-1.5 rounded-full bg-sea" />
-          Thư viện ảnh
-        </span>
-        <div>
-          <h1 className="max-w-2xl text-5xl leading-[1.02] font-semibold md:text-6xl">
-            Ảnh đẹp cho mọi góc nhìn, đổi bằng <span className="font-serif font-normal text-sea-ink italic">ShareCoin</span>.
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-ink-soft">
-            Mỗi ảnh 1 ShareCoin. Tài khoản mới có sẵn 100 ShareCoin, và mỗi lượt mua ảnh của bạn cộng thêm 1 ShareCoin.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-          {me ? (
-            <Link to="/gian-hang" className="btn btn-dark btn-lg">
-              Đăng bán ảnh của bạn
-              <ArrowIcon />
-            </Link>
-          ) : (
-            <Link to="/dang-ky" className="btn btn-primary btn-lg">
-              Nhận 100 ShareCoin
-              <ArrowIcon />
-            </Link>
-          )}
-          <a href="#thu-vien" className="btn btn-soft min-h-14 px-7 text-base">
-            Xem ảnh
-          </a>
-        </div>
-        <dl className="grid grid-cols-3 gap-4 border-0">
-          {[
-            [String(all?.length ?? '–'), 'ảnh đang bán'],
-            [String(CATEGORIES.length), 'thể loại'],
-            ['1', 'ShareCoin mỗi ảnh'],
-          ].map(([value, label]) => (
-            <div key={label} className="rounded-2xl bg-sunk px-4 py-3">
-              <dt className="sr-only">{label}</dt>
-              <dd className="font-mono text-2xl font-semibold tabular-nums">{value}</dd>
-              <dd className="text-xs text-ink-soft">{label}</dd>
-            </div>
-          ))}
-        </dl>
-      </Reveal>
+    <section className="full-bleed relative -mt-8 flex min-h-[34rem] items-center overflow-hidden bg-deep">
+      {backdrop && <img src={backdrop.image_url} alt="" className="absolute inset-0 size-full object-cover" />}
+      <div className="absolute inset-0 bg-deep/60" aria-hidden="true" />
+      <div className="relative mx-auto w-full max-w-5xl px-4 py-20 text-center md:px-6">
+        <h1 className="text-4xl leading-tight font-semibold text-white md:text-6xl">Ảnh đẹp cho mọi ý tưởng</h1>
+        <p className="mx-auto mt-4 max-w-2xl text-lg text-mist">
+          Ảnh thiên nhiên, văn phòng, đồ ăn và những thứ vô tri, mỗi ảnh chỉ 1 ShareCoin.
+        </p>
 
-      <Reveal delay={120} className="shell lg:col-span-5">
-        <div className="core relative h-full min-h-80">
-          {featured && (
-            <>
-              <img src={featured.image_url} alt="" className="absolute inset-0 size-full object-cover" />
-              <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-3 rounded-[1.25rem] bg-white px-4 py-3 shadow-soft">
-                <div className="min-w-0">
-                  <p className="text-[10px] font-semibold tracking-[0.2em] text-ink-soft uppercase">Nổi bật</p>
-                  <p className="truncate font-semibold">{featured.title}</p>
-                </div>
-                <span className="text-sm font-semibold text-ink-soft">{featured.category_label}</span>
-              </div>
-            </>
-          )}
+        <form onSubmit={submit} className="mx-auto mt-10 flex max-w-3xl items-center gap-2 rounded-full bg-white p-2 shadow-lift" role="search">
+          <label className="sr-only" htmlFor="hero-category">
+            Thể loại
+          </label>
+          <select
+            id="hero-category"
+            className="select hidden min-h-12 rounded-full bg-sunk sm:block"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+          >
+            <option value="">Tất cả thể loại</option>
+            {CATEGORIES.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.label}
+              </option>
+            ))}
+          </select>
+          <label className="sr-only" htmlFor="hero-search">
+            Tìm theo tên ảnh
+          </label>
+          <input
+            id="hero-search"
+            type="search"
+            className="min-h-12 flex-1 bg-transparent px-4 text-base text-ink placeholder:text-ink-faint focus:outline-none"
+            placeholder="Tìm ảnh, ví dụ: phở, vịnh, văn phòng"
+            data-testid="home-search-input"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+          />
+          <button type="submit" className="btn btn-primary min-h-12 px-7">
+            Tìm
+          </button>
+        </form>
+
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm">
+          <span className="text-mist">Tìm kiếm phổ biến:</span>
+          {POPULAR.map((term) => (
+            <button
+              key={term}
+              type="button"
+              className="rounded-full bg-white/15 px-4 py-1.5 font-medium text-white transition-colors duration-500 ease-fluid hover:bg-white/30"
+              onClick={() => {
+                setQ(term);
+                scrollToGallery();
+              }}
+            >
+              {term}
+            </button>
+          ))}
         </div>
-      </Reveal>
+      </div>
+      {backdrop && <p className="absolute right-4 bottom-3 text-xs text-mist/80">Ảnh nền: {backdrop.title}</p>}
+    </section>
+  );
+}
+
+function CategoryTiles({ all, onPick }: { all: Photo[]; onPick: (id: string) => void }) {
+  return (
+    <section>
+      <h2 className="text-2xl font-semibold md:text-3xl">Khám phá theo thể loại</h2>
+      <div className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {CATEGORIES.map((c, i) => {
+          const photos = all.filter((p) => p.category === c.id);
+          const cover = photos[0];
+          return (
+            <Reveal key={c.id} delay={i * 70}>
+              <button
+                type="button"
+                onClick={() => onPick(c.id)}
+                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl bg-sunk text-left"
+              >
+                {cover && (
+                  <img
+                    src={cover.image_url}
+                    alt=""
+                    className="absolute inset-0 size-full object-cover transition-transform duration-[1200ms] ease-fluid group-hover:scale-[1.05]"
+                  />
+                )}
+                <span className="absolute inset-0 bg-deep/35 transition-colors duration-500 ease-fluid group-hover:bg-deep/50" />
+                <span className="absolute bottom-4 left-4 text-white">
+                  <span className="block text-xl font-semibold">{c.label}</span>
+                  <span className="text-sm text-mist">{photos.length} ảnh</span>
+                </span>
+              </button>
+            </Reveal>
+          );
+        })}
+      </div>
     </section>
   );
 }
@@ -82,72 +136,77 @@ function Hero() {
 export function Home() {
   const [q, setQ] = useState('');
   const [category, setCategory] = useState('');
+  const { data: all = [] } = useQuery({ queryKey: ['photos', '', ''], queryFn: () => api.photos() });
   const { data, isPending, isError } = useQuery({
     queryKey: ['photos', q.trim(), category],
     queryFn: () => api.photos(q, category),
     placeholderData: keepPreviousData,
   });
-  const bento = (data?.length ?? 0) >= 3;
+  const label = CATEGORIES.find((c) => c.id === category)?.label;
+  const heading = q.trim() ? `Kết quả cho "${q.trim()}"` : (label ?? 'Tất cả ảnh');
 
   return (
     <>
-      <Hero />
+      <Hero all={all} q={q} setQ={setQ} category={category} setCategory={setCategory} />
 
-      <section id="thu-vien" className="scroll-mt-28 pt-10">
-        <Reveal className="flex flex-wrap items-end justify-between gap-6">
+      <CategoryTiles
+        all={all}
+        onPick={(id) => {
+          setCategory(id);
+          scrollToGallery();
+        }}
+      />
+
+      <section id="thu-vien" className="scroll-mt-24">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <span className="eyebrow-tag">Cửa hàng</span>
-            <h2 className="mt-3 text-3xl font-semibold md:text-4xl">Khám phá ảnh</h2>
-            <p className="mt-2 text-ink-soft">{data ? `${data.length} ảnh khớp với lựa chọn của bạn.` : 'Đang tải...'}</p>
+            <h2 className="text-2xl font-semibold md:text-3xl">{heading}</h2>
+            <p className="mt-1 text-sm text-ink-soft">{data ? `${data.length} ảnh` : 'Đang tải...'}</p>
           </div>
-          <div className="flex w-full flex-col gap-3 md:w-auto md:items-end">
-            <label className="relative block w-full md:w-80">
-              <span className="sr-only">Tìm theo tên ảnh</span>
-              <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-ink-faint" aria-hidden="true">
-                ⌕
-              </span>
-              <input
-                className="input rounded-full bg-white pl-10 shadow-soft"
-                type="search"
-                placeholder="Tìm theo tên ảnh"
-                data-testid="home-search-input"
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-              />
-            </label>
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Lọc theo thể loại">
-              <button type="button" className="chip" aria-pressed={category === ''} onClick={() => setCategory('')}>
-                Tất cả
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Lọc theo thể loại">
+            <button type="button" className="chip" aria-pressed={category === ''} onClick={() => setCategory('')}>
+              Tất cả
+            </button>
+            {CATEGORIES.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                className="chip"
+                aria-pressed={category === c.id}
+                data-testid={`home-category-${c.id}`}
+                onClick={() => setCategory(c.id)}
+              >
+                {c.label}
               </button>
-              {CATEGORIES.map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  className="chip"
-                  aria-pressed={category === c.id}
-                  data-testid={`home-category-${c.id}`}
-                  onClick={() => setCategory(c.id)}
-                >
-                  {c.label}
-                </button>
-              ))}
-            </div>
+            ))}
           </div>
-        </Reveal>
+        </div>
 
-        <div className="mt-8">
+        <div className="mt-6">
           {isPending ? (
             <p className="text-ink-soft">Đang tải ảnh...</p>
           ) : isError ? (
             <p className="panel p-6">Không tải được ảnh. Vui lòng thử lại.</p>
           ) : data.length === 0 ? (
-            <p className="panel p-8 text-center text-ink-soft">Không có ảnh nào khớp với tìm kiếm.</p>
+            <div className="panel p-10 text-center">
+              <p className="text-lg font-semibold">Không có ảnh nào khớp với tìm kiếm.</p>
+              <button
+                type="button"
+                className="btn btn-soft mt-4"
+                onClick={() => {
+                  setQ('');
+                  setCategory('');
+                }}
+              >
+                Xem tất cả ảnh
+              </button>
+            </div>
           ) : (
-            <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="columns-1 gap-4 sm:columns-2 lg:columns-3 xl:columns-4">
               {data.map((p, i) => (
-                <li key={p.id} className={clsx('flex', bento && i === 0 && 'sm:col-span-2 lg:row-span-2')}>
-                  <Reveal delay={Math.min(i, 5) * 70} className="flex w-full">
-                    <PhotoCard photo={p} featured={bento && i === 0} />
+                <li key={p.id} className="mb-4 break-inside-avoid">
+                  <Reveal delay={Math.min(i, 7) * 50}>
+                    <PhotoCard photo={p} />
                   </Reveal>
                 </li>
               ))}
