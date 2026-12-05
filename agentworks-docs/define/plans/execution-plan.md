@@ -47,7 +47,7 @@ flowchart TD
     end
 
     subgraph DELIVER["DELIVER PHASE"]
-        FD["Functional Design<br/><b>EXECUTE</b>"]
+        FD["Functional Design<br/><b>SKIP</b>"]
         NFRQ["Non-Functional Requirements<br/><b>SKIP</b>"]
         NFRDS["Non-Functional Requirements Design<br/><b>SKIP</b>"]
         ID["Infrastructure Design<br/><b>SKIP</b>"]
@@ -66,11 +66,11 @@ flowchart TD
     RA --> DP
     DP -.-> SolDesign
     DP -.-> WorkBrk
-    DP --> FD
+    DP -.-> FD
     FD -.-> NFRQ
     NFRQ -.-> NFRDS
     NFRDS -.-> ID
-    FD --> IMPL
+    DP --> IMPL
     IMPL --> BV
     BV -.-> OPR
     BV --> End(["Complete"])
@@ -82,7 +82,7 @@ flowchart TD
     style US fill:#BDBDBD,stroke:#424242,stroke-width:2px,stroke-dasharray: 5 5,color:#000
     style SolDesign fill:#BDBDBD,stroke:#424242,stroke-width:2px,stroke-dasharray: 5 5,color:#000
     style WorkBrk fill:#BDBDBD,stroke:#424242,stroke-width:2px,stroke-dasharray: 5 5,color:#000
-    style FD fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000
+    style FD fill:#BDBDBD,stroke:#424242,stroke-width:2px,stroke-dasharray: 5 5,color:#000
     style NFRQ fill:#BDBDBD,stroke:#424242,stroke-width:2px,stroke-dasharray: 5 5,color:#000
     style NFRDS fill:#BDBDBD,stroke:#424242,stroke-width:2px,stroke-dasharray: 5 5,color:#000
     style ID fill:#BDBDBD,stroke:#424242,stroke-width:2px,stroke-dasharray: 5 5,color:#000
@@ -110,7 +110,7 @@ Phase 1: DEFINE
 - Work Breakdown (SKIP)
 
 Phase 2: DELIVER (one unit: shareshot-app)
-- Functional Design (EXECUTE)
+- Functional Design (SKIP, at the user's request)
 - Non-Functional Requirements (SKIP)
 - Non-Functional Requirements Design (SKIP)
 - Infrastructure Design (SKIP)
@@ -136,8 +136,8 @@ Phase 3: OPERATE
   - **Rationale**: one app in one repo, built as one unit of work: `shareshot-app`.
 
 ### DELIVER PHASE
-- [ ] Functional Design - EXECUTE (Lean)
-  - **Rationale**: new data models (users, tokens, photos, orders, order lines) and business logic that moves ShareCoin between accounts. One short design fixes tables, endpoints and the checkout transaction before code is written. This also matches the README step "check the data model and API fit docs/TECH_STACK.md".
+- [ ] Functional Design - SKIP (changed at the user's request)
+  - **Rationale**: first planned as EXECUTE because of the new tables and the ShareCoin transfer. On 2026-12-05 the user cut the budget to 60 minutes and approved skipping it. The tables, endpoints and checkout transaction are written into the implementation plan instead, so they are still reviewed before any code.
 - [ ] Non-Functional Requirements - SKIP
   - **Rationale**: the stack is fixed by docs/TECH_STACK.md, both addons are off, and the few NFRs (hashed passwords, masked emails, upload limits, offline) are already in requirements.md.
 - [ ] Non-Functional Requirements Design - SKIP
@@ -165,12 +165,12 @@ Sequential, because the frontend and the tests depend on the backend API.
 Testing checkpoints: `uv run pytest` after step 1, `npm test` after steps 2 and 3. Every commit keeps `npm run dev` working, because an app that doesn't run scores at most 13 points.
 
 ## Estimated Timeline
-- **Total Phases**: 8 executed (5 completed, 3 to go: Functional Design, Implementation, Build and Verify), 7 skipped
-- **Estimated Duration**: about 90 minutes from here. Functional Design 10 minutes, Implementation 65 minutes, Build and Verify 15 minutes.
+- **Total Phases**: 7 executed (5 completed, 2 to go: Implementation, Build and Verify), 8 skipped
+- **Estimated Duration**: 60 minutes from here (user's budget). Implementation 50 minutes, Build and Verify 10 minutes.
 
 ## Success Criteria
 - **Primary Goal**: ShareShot works end to end: sign up with 100 ShareCoin, buy photos at 1 ShareCoin each, the seller gets the coin, the photo shows its buyers and total.
 - **Key Deliverables**: working backend and frontend, 8 sample photos with credits, pytest tests for R-1 to R-8, Vitest tests, one Playwright checkout test, rewritten steering files, SUBMISSION.md.
-- **Quality Gates**: Functional Design approved; implementation plan approved; `npm test` passes; the 8 success criteria in requirements.md checked one by one; no browser console errors.
+- **Quality Gates**: implementation plan approved (it holds the data model and API); `npm test` passes; the 8 success criteria in requirements.md checked one by one; no browser console errors.
 - **Integration Testing**: the Playwright test runs the backend and frontend together on their own database and upload folder.
 - **Operational Readiness**: N/A for a local app; `npm run seed` restores the sample data.
