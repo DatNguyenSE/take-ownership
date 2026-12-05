@@ -25,7 +25,8 @@ export default defineConfig({
       timeout: 120_000,
     },
     {
-      command: `npm run dev -w frontend -- --port ${WEB_PORT} --strictPort --host 127.0.0.1`,
+      // --bypass-lock: Vite 8 otherwise refuses to start while `npm run dev` is running.
+      command: `npm run dev -w frontend -- --port ${WEB_PORT} --strictPort --host 127.0.0.1 --bypass-lock`,
       url: `http://127.0.0.1:${WEB_PORT}`,
       env: { VITE_API_TARGET: `http://127.0.0.1:${API_PORT}` },
       reuseExistingServer: false,
