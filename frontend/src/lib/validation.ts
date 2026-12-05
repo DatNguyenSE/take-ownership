@@ -1,43 +1,32 @@
 import { z } from 'zod';
 
-import { CATEGORIES_WITH_BATTERY } from './labels';
+const required = (message: string) => z.string().trim().min(1, message);
+const time = z.string().trim().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Nhập giờ theo dạng HH:MM');
 
-const required = (label: string) => z.string().trim().min(1, `Vui lòng nhập ${label}`);
-
-export const checkoutSchema = z.object({
-  name: required('họ tên'),
-  phone: required('số điện thoại')
-    .transform((v) => v.replace(/\s/g, ''))
-    .pipe(z.string().regex(/^0\d{9}$/, 'Số điện thoại gồm đúng 10 chữ số, bắt đầu bằng 0')),
-  email: required('email').pipe(
-    z.string().regex(/^[^@\s]+@[^@\s]+\.[^@\s]+$/, 'Email chưa đúng dạng, ví dụ ten@domain.com'),
-  ),
-  address: required('địa chỉ giao hàng'),
+export const registrationSchema = z.object({
+  name: required('Vui lòng nhập họ tên'),
+  phone: required('Vui lòng nhập số điện thoại').regex(/^0\d{9}$/, 'Số điện thoại gồm 10 chữ số, bắt đầu bằng 0'),
+  email: required('Vui lòng nhập email').regex(/^[^@\s]+@[^@\s]+\.[^@\s]+$/, 'Email theo dạng ten@domain.com'),
 });
+export type RegistrationForm = z.infer<typeof registrationSchema>;
 
-export type CheckoutForm = z.input<typeof checkoutSchema>;
-
-export const productSchema = z
+export const sessionSchema = z
   .object({
-    name: z.string().trim().min(1, 'Vui lòng nhập tên sản phẩm'),
-    category: z.string().min(1, 'Chọn danh mục'),
-    grade: z.enum(['A', 'B', 'C', 'Parts']),
-    battery: z.union([z.number().int('Pin là số nguyên').min(0, 'Từ 0 đến 100').max(100, 'Từ 0 đến 100'), z.nan(), z.null()]),
-    price: z.number({ error: 'Nhập giá bằng số' }).int('Giá là số nguyên').min(0, 'Giá không âm'),
-    stock: z.number({ error: 'Nhập tồn kho bằng số' }).int('Tồn kho là số nguyên').min(0, 'Tồn kho không âm'),
-    description: z.string().trim().max(2000),
-    image: z.string().nullable(),
+    title: required('Vui lòng nhập tên phiên'),
+    track: z.enum(['Keynote', 'Workshop', 'Build', 'Networking']),
+    start_time: time,
+    end_time: time,
+    room: required('Vui lòng nhập phòng'),
+    host: required('Vui lòng nhập người dẫn'),
+    capacity: z
+      .string()
+      .trim()
+      .regex(/^\d+$/, 'Nhập một số nguyên')
+      .refine((v) => Number(v) >= 1, 'Sức chứa phải từ 1 trở lên'),
+    description: z.string(),
   })
-  .superRefine((v, ctx) => {
-    const needsBattery = CATEGORIES_WITH_BATTERY.includes(v.category);
-    if (needsBattery && (v.battery === null || Number.isNaN(v.battery))) {
-      ctx.addIssue({ code: 'custom', path: ['battery'], message: 'Thiết bị này cần phần trăm pin' });
-    }
-  })
-  .transform((v) => ({
-    ...v,
-    battery: CATEGORIES_WITH_BATTERY.includes(v.category) && typeof v.battery === 'number' && !Number.isNaN(v.battery) ? v.battery : null,
-    image: v.image || null,
-  }));
-
-export type ProductFormValues = z.input<typeof productSchema>;
+  .refine((v) => v.end_time > v.start_time, {
+    message: 'Giờ kết thúc phải sau giờ bắt đầu',
+    path: ['end_time'],
+  });
+export type SessionForm = z.infer<typeof sessionSchema>;

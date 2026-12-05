@@ -1,79 +1,42 @@
-export type Grade = 'A' | 'B' | 'C' | 'Parts';
-export type OrderStatus = 'New' | 'Shipping' | 'Completed' | 'Cancelled';
+export type Track = 'Keynote' | 'Workshop' | 'Build' | 'Networking';
+export type Status = 'Registered' | 'Checked in' | 'Cancelled';
 
-export interface Product {
-  id: string;
-  name: string;
-  category: string;
-  grade: Grade;
-  battery: number | null;
-  price: number;
-  stock: number;
+export const TRACKS: Track[] = ['Keynote', 'Workshop', 'Build', 'Networking'];
+
+export interface Session {
+  id: number;
+  title: string;
+  track: Track;
+  start_time: string;
+  end_time: string;
+  room: string;
+  host: string;
+  capacity: number;
   description: string;
-  image: string | null;
+  taken: number;
+  seats_left: number;
 }
 
-export type ProductInput = Omit<Product, 'id'>;
-
-export interface Meta {
-  categories: { slug: string; name: string }[];
-  grades: { code: Grade; name: string }[];
-  statuses: OrderStatus[];
-  categories_with_battery: string[];
-  free_shipping_from: number;
-  shipping_fee: number;
+export interface SessionInput {
+  title: string;
+  track: Track;
+  start_time: string;
+  end_time: string;
+  room: string;
+  host: string;
+  capacity: number;
+  description: string;
 }
 
-export interface CartItem {
-  product_id: string;
-  quantity: number;
-}
-
-export interface QuoteLine {
-  product_id: string;
-  name: string;
-  unit_price: number;
-  quantity: number;
-  stock: number;
-  image: string | null;
-  grade: Grade;
-  line_total: number;
-  error: string | null;
-}
-
-export interface Quote {
-  lines: QuoteLine[];
-  subtotal: number;
-  shipping: number;
-  total: number;
-  free_shipping_from: number;
-}
-
-export interface Customer {
-  name: string;
-  phone: string;
-  email: string;
-  address: string;
-}
-
-export interface Order {
+export interface Registration {
   code: string;
-  customer_name: string;
+  name: string;
   phone: string;
   email: string;
-  address: string;
-  subtotal: number;
-  shipping: number;
-  total: number;
-  status: OrderStatus;
+  session_id: number;
+  session_title: string;
+  start_time: string;
+  end_time: string;
+  status: Status;
   created_at: string;
-  lines: { product_id: string; product_name: string; quantity: number; unit_price: number }[];
-}
-
-export interface Overview {
-  revenue: number;
-  order_count: number;
-  orders_by_status: Partial<Record<OrderStatus, number>>;
-  low_stock: Product[];
-  low_stock_limit: number;
 }
