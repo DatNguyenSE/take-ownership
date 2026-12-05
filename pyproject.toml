@@ -9,6 +9,7 @@ dependencies = [
     "sqlalchemy>=2.0",
     # FastAPI 0.165 calls get_logger() with an older signature; 1.46 breaks every request.
     "opentelemetry-api>=1.44,<1.46",
+    "python-multipart>=0.0.34",
 ]
 
 [dependency-groups]

@@ -1,6 +1,6 @@
 """Start the API. Used by npm run dev and by the e2e test.
 
-TO_RESET_DB=1 resets the database to the sample data before starting (e2e only).
+SS_RESET_DB=1 resets the database to the sample data before starting (e2e only).
 """
 
 import os
@@ -12,7 +12,7 @@ import uvicorn
 def main() -> None:
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
     reload = "--reload" in sys.argv
-    if os.environ.get("TO_RESET_DB") == "1":
+    if os.environ.get("SS_RESET_DB") == "1":
         from backend.app.db import dispose_engine, reset_db
 
         reset_db()

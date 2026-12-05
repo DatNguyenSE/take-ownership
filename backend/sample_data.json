@@ -1,70 +1,65 @@
 {
-  "sessions": [
+  "users": [
+    { "email": "admin@shareshot.vn", "password": "admin123", "is_admin": true },
+    { "email": "minh@shareshot.vn", "password": "minh123", "is_admin": false },
+    { "email": "lan@shareshot.vn", "password": "lan123", "is_admin": false }
+  ],
+  "photos": [
     {
-      "id": 1,
-      "title": "Đón khách và check-in",
-      "track": "Networking",
-      "start_time": "09:00",
-      "end_time": "09:45",
-      "room": "Sảnh tầng 26",
-      "host": "Ban tổ chức",
-      "capacity": 120,
-      "description": "Nhận thẻ tên, gặp gỡ các đội khác và ổn định chỗ ngồi trước giờ bắt đầu."
+      "title": "Vịt cao su khổng lồ",
+      "category": "vo-tri",
+      "file": "vo-tri-vit-cao-su.jpg",
+      "seller": "minh@shareshot.vn",
+      "description": "Chú vịt cao su cao hơn mười mét nằm trên mặt nước ở Rotterdam, nhìn như món đồ chơi bị phóng to."
     },
     {
-      "id": 2,
-      "title": "Công bố đề Build Time",
-      "track": "Keynote",
-      "start_time": "09:45",
-      "end_time": "09:55",
-      "room": "Phòng chính",
-      "host": "Ban tổ chức",
-      "capacity": 100,
-      "description": "Ban tổ chức công bố đề bài và quy định của phần thi Build Time."
+      "title": "Đồng hồ báo thức trên kệ sách",
+      "category": "vo-tri",
+      "file": "vo-tri-dong-ho.jpg",
+      "seller": "lan@shareshot.vn",
+      "description": "Chiếc đồng hồ báo thức cũ đứng im giữa những gáy sách, hợp làm ảnh nền góc học tập."
     },
     {
-      "id": 3,
-      "title": "Build Time: 90 phút với Kiro",
-      "track": "Build",
-      "start_time": "09:55",
-      "end_time": "11:25",
-      "room": "Phòng chính",
-      "host": "Ban giám khảo",
-      "capacity": 60,
-      "description": "Các đội dùng Kiro và AgentWorks để làm một ứng dụng hoàn chỉnh trong 90 phút."
+      "title": "Vịnh Hạ Long",
+      "category": "thien-nhien",
+      "file": "thien-nhien-vinh-ha-long.jpg",
+      "seller": "minh@shareshot.vn",
+      "description": "Những đảo đá vôi nhô lên giữa mặt vịnh xanh, chụp từ trên thuyền."
     },
     {
-      "id": 4,
-      "title": "Lucky Spin",
-      "track": "Networking",
-      "start_time": "11:25",
-      "end_time": "11:40",
-      "room": "Phòng chính",
-      "host": "Ban tổ chức",
-      "capacity": 100,
-      "description": "Vòng quay may mắn với quà tặng từ ban tổ chức cho người tham dự."
+      "title": "Sen trong hồ",
+      "category": "thien-nhien",
+      "file": "thien-nhien-ho-sen.jpg",
+      "seller": "lan@shareshot.vn",
+      "description": "Đóa sen hồng nở giữa lá xanh, ánh sáng dịu buổi sáng."
     },
     {
-      "id": 5,
-      "title": "Công bố kết quả và trao giải",
-      "track": "Keynote",
-      "start_time": "11:40",
-      "end_time": "12:00",
-      "room": "Phòng chính",
-      "host": "Ban giám khảo",
-      "capacity": 100,
-      "description": "Ban giám khảo công bố các đội thắng giải và trao giải."
+      "title": "Bàn làm việc với máy tính",
+      "category": "van-phong",
+      "file": "van-phong-ban-lam-viec.jpg",
+      "seller": "minh@shareshot.vn",
+      "description": "Một người làm việc tại bàn với màn hình, bàn phím và chuột, khung cảnh văn phòng gọn gàng."
     },
     {
-      "id": 6,
-      "title": "Workshop: AgentWorks từ yêu cầu đến code",
-      "track": "Workshop",
-      "start_time": "13:30",
-      "end_time": "15:00",
-      "room": "Phòng B",
-      "host": "AWS Study Group",
-      "capacity": 3,
-      "description": "Thực hành AgentWorks từ bước viết yêu cầu đến khi có code chạy được. Lớp nhỏ, chỉ có 3 chỗ."
+      "title": "Văn phòng không gian mở",
+      "category": "van-phong",
+      "file": "van-phong-khong-gian-mo.jpg",
+      "seller": "lan@shareshot.vn",
+      "description": "Dãy bàn làm việc trong một văn phòng mở, có chiếc bóng bay đỏ làm điểm nhấn."
+    },
+    {
+      "title": "Phở bò",
+      "category": "do-an",
+      "file": "do-an-pho-bo.jpg",
+      "seller": "minh@shareshot.vn",
+      "description": "Tô phở bò đặc biệt với nạm, gầu và bò viên, kèm rau thơm."
+    },
+    {
+      "title": "Bánh mì",
+      "category": "do-an",
+      "file": "do-an-banh-mi.jpg",
+      "seller": "lan@shareshot.vn",
+      "description": "Ổ bánh mì kẹp thịt, đồ chua và rau mùi, chụp cận cảnh."
     }
   ]
 }
