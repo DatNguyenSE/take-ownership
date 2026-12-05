@@ -95,8 +95,8 @@ Cart lives in the browser (`localStorage`, per signed-in email), so it survives 
 - [x] Step 22: second UI revision after the user found step 21 ugly and pointed to istockphoto.com/vi: full-width header and footer, full-width photo hero with a large search bar and popular searches, category tiles with photos, gallery that keeps each photo's proportions (CSS columns) with details on hover. BRAND.md kept. Screenshots checked, no console errors, all tests pass.
 
 ### Group H: share and vote, English, leaderboard (requirements version 2)
-- [ ] Step 23: backend in English: messages in `rules.py`, `schemas.py`, `services.py`, `auth.py`; categories Objects, Nature, Office, Food in `config.py`; English titles and descriptions in `sample_data.json`; `seed.py` message.
-- [ ] Step 24: leaderboard: `rules.rank_photos` and `rules.rank_creators` (pure, R-9), `services.leaderboard`, `GET /api/leaderboard`, and the photo's rank in `GET /api/photos/{id}`. Update pytest for the English messages and add leaderboard tests.
+- [x] Step 23: backend in English: messages in `rules.py`, `schemas.py`, `services.py`, `auth.py`; categories Objects, Nature, Office, Food in `config.py`; English titles and descriptions in `sample_data.json`; `seed.py` message.
+- [x] Step 24: leaderboard: `rules.rank_photos` and `rules.rank_creators` (pure, R-9), `services.leaderboard`, `GET /api/leaderboard`, and the photo's rank in `GET /api/photos/{id}`. Update pytest for the English messages and add leaderboard tests.
 - [ ] Step 25: frontend in English with vote wording: labels, validation, header (Explore, Leaderboard, My shots, My votes, Admin, Basket), all pages, `index.html` (`lang="en"`).
 - [ ] Step 26: `LeaderboardPage.tsx` (top photos with medals, top creators) and the "Top voted" block on Home; hero copy that says share and vote.
 - [ ] Step 27: Vitest and the Playwright test in English; the e2e also checks the leaderboard after voting. Run `npm test` and the type check.

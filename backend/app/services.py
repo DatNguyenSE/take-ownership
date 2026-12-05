@@ -29,7 +29,7 @@ class BadLogin(ValueError):
 
 class Invalid(ValueError):
     def __init__(self, fields: dict[str, str]):
-        super().__init__("Thông tin chưa hợp lệ")
+        super().__init__("Some details are not valid")
         self.fields = fields
 
 
@@ -46,7 +46,7 @@ def register(email: str, password: str) -> str:
     with get_engine().begin() as conn:
         taken = conn.execute(select(users.c.id).where(users.c.email == email)).first()
         if taken:
-            raise Invalid({"email": "Email này đã có tài khoản"})
+            raise Invalid({"email": "This email already has an account"})
         result = conn.execute(
             insert(users).values(
                 email=email,
@@ -63,7 +63,7 @@ def login(email: str, password: str) -> str:
     with get_engine().begin() as conn:
         row = conn.execute(select(users).where(users.c.email == email)).mappings().first()
         if row is None or not verify_password(password, row["password_hash"]):
-            raise BadLogin("Email hoặc mật khẩu không đúng.")
+            raise BadLogin("Wrong email or password.")
         return _create_token(conn, row["id"])
 
 
@@ -152,11 +152,37 @@ def get_photo(user: dict | None, photo_id: int) -> dict:
         row = conn.execute(_photo_query().where(photos.c.id == photo_id)).mappings().first()
         bought = _bought_ids(conn, user)
         if row is None or not _can_see(row, user, bought):
-            raise NotFound("Không tìm thấy ảnh này.")
+            raise NotFound("This photo was not found.")
         buyers = _buyers(conn, photo_id)
+        ranked = _ranked_photos(conn)
     card = _card(row, user, bought)
     card["buyers"] = [{"email": rules.mask_email(b["email"]), "created_at": b["created_at"]} for b in buyers]
+    card["rank"] = next((r["rank"] for r in ranked if r["id"] == photo_id), None)
     return card
+
+
+# ---------- leaderboard ----------
+
+
+def _ranked_photos(conn) -> list[dict]:
+    rows = conn.execute(_photo_query().where(photos.c.hidden.is_(False))).mappings()
+    return rules.rank_photos([{**dict(r), "votes": r["coins_earned"]} for r in rows])
+
+
+def leaderboard(user: dict | None, limit: int = 50) -> dict:
+    """Visible photos ranked by votes (R-9), and creators ranked by the votes their photos received."""
+    with get_engine().connect() as conn:
+        ranked = _ranked_photos(conn)
+        bought = _bought_ids(conn, user)
+    creators: dict[str, dict] = {}
+    for r in ranked:
+        c = creators.setdefault(r["seller_email"], {"email": r["seller_email"], "votes": 0, "shots": 0})
+        c["votes"] += r["votes"]
+        c["shots"] += 1
+    return {
+        "photos": [{**_card(r, user, bought), "rank": r["rank"]} for r in ranked[:limit]],
+        "creators": [{**c, "email": rules.mask_email(c["email"])} for c in rules.rank_creators(list(creators.values()))],
+    }
 
 
 def _file_path(file: str) -> Path:
@@ -169,7 +195,7 @@ def image_path(photo_id: int) -> Path:
     with get_engine().connect() as conn:
         file = conn.execute(select(photos.c.file).where(photos.c.id == photo_id)).scalar_one_or_none()
     if file is None or not _file_path(file).is_file():
-        raise NotFound("Không tìm thấy ảnh này.")
+        raise NotFound("This photo was not found.")
     return _file_path(file)
 
 
@@ -177,10 +203,10 @@ def download_path(user: dict, photo_id: int) -> Path:
     with get_engine().connect() as conn:
         row = conn.execute(select(photos).where(photos.c.id == photo_id)).mappings().first()
         if row is None:
-            raise NotFound("Không tìm thấy ảnh này.")
+            raise NotFound("This photo was not found.")
         allowed = user["is_admin"] or row["seller_id"] == user["id"] or photo_id in _bought_ids(conn, user)
     if not allowed:
-        raise Forbidden("Bạn cần mua ảnh này trước khi tải về.")
+        raise Forbidden("Vote for this photo to download it.")
     return image_path(photo_id)
 
 
@@ -188,9 +214,9 @@ def create_photo(user: dict, title: str, category: str, description: str, data: 
     errors: dict[str, str] = {}
     title = (title or "").strip()
     if not title:
-        errors["title"] = "Vui lòng nhập tên ảnh"
+        errors["title"] = "Please enter a title"
     if category not in CATEGORIES:
-        errors["category"] = "Chọn một thể loại có trong danh sách"
+        errors["category"] = "Choose a category from the list"
     try:
         ext = rules.check_image(data)
     except rules.RuleError as e:
@@ -306,7 +332,7 @@ def get_order(user: dict, code: str) -> dict:
     with get_engine().connect() as conn:
         order = conn.execute(select(orders).where(orders.c.code == code)).mappings().first()
         if order is None or (order["buyer_id"] != user["id"] and not user["is_admin"]):
-            raise NotFound("Không tìm thấy đơn hàng này.")
+            raise NotFound("This vote order was not found.")
         lines = conn.execute(
             select(photos.c.id, photos.c.title, order_lines.c.price)
             .select_from(order_lines.join(photos, photos.c.id == order_lines.c.photo_id))
@@ -352,7 +378,7 @@ def update_photo(photo_id: int, title: str, category: str, description: str, hid
             .values(title=title, category=category, description=description, hidden=hidden)
         )
         if result.rowcount == 0:
-            raise NotFound("Không tìm thấy ảnh này.")
+            raise NotFound("This photo was not found.")
     return next(p for p in admin_photos() if p["id"] == photo_id)
 
 

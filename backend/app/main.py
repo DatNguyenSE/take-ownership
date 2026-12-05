@@ -1,4 +1,4 @@
-"""FastAPI app: the ShareShot JSON API under /api."""
+"""FastAPI app: the ShareShot JSON API under /api. A vote is a 1-ShareCoin purchase of a photo."""
 
 from contextlib import asynccontextmanager
 
@@ -30,14 +30,14 @@ async def _validation(_req: Request, exc: RequestValidationError):
     for err in exc.errors():
         loc = [str(p) for p in err["loc"] if p != "body"]
         key = loc[-1] if loc else "form"
-        msg = str(err.get("msg", "Không hợp lệ")).removeprefix("Value error, ")
+        msg = str(err.get("msg", "Not valid")).removeprefix("Value error, ")
         fields.setdefault(key, msg)
-    return JSONResponse(status_code=422, content={"detail": "Thông tin chưa hợp lệ", "errors": fields})
+    return JSONResponse(status_code=422, content={"detail": "Some details are not valid", "errors": fields})
 
 
 @app.exception_handler(services.Invalid)
 async def _invalid(_req: Request, exc: services.Invalid):
-    return JSONResponse(status_code=422, content={"detail": "Thông tin chưa hợp lệ", "errors": exc.fields})
+    return JSONResponse(status_code=422, content={"detail": "Some details are not valid", "errors": exc.fields})
 
 
 @app.exception_handler(services.BadLogin)
@@ -106,6 +106,11 @@ def me(user: dict | None = Depends(current_user)):
 @app.get("/api/photos")
 def list_photos(q: str = "", category: str = "", user: dict | None = Depends(current_user)):
     return services.list_photos(user, q=q, category=category)
+
+
+@app.get("/api/leaderboard")
+def leaderboard(user: dict | None = Depends(current_user)):
+    return services.leaderboard(user)
 
 
 @app.get("/api/photos/{photo_id}")

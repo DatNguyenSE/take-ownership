@@ -6,60 +6,60 @@
   ],
   "photos": [
     {
-      "title": "Vịt cao su khổng lồ",
+      "title": "Giant rubber duck",
       "category": "vo-tri",
       "file": "vo-tri-vit-cao-su.jpg",
       "seller": "minh@shareshot.vn",
-      "description": "Chú vịt cao su cao hơn mười mét nằm trên mặt nước ở Rotterdam, nhìn như món đồ chơi bị phóng to."
+      "description": "A rubber duck taller than a house floats on the water in Rotterdam, like a bath toy blown up."
     },
     {
-      "title": "Đồng hồ báo thức trên kệ sách",
+      "title": "Alarm clock on the bookshelf",
       "category": "vo-tri",
       "file": "vo-tri-dong-ho.jpg",
       "seller": "lan@shareshot.vn",
-      "description": "Chiếc đồng hồ báo thức cũ đứng im giữa những gáy sách, hợp làm ảnh nền góc học tập."
+      "description": "An old alarm clock stands still between book spines. A good background for a study corner."
     },
     {
-      "title": "Vịnh Hạ Long",
+      "title": "Ha Long Bay",
       "category": "thien-nhien",
       "file": "thien-nhien-vinh-ha-long.jpg",
       "seller": "minh@shareshot.vn",
-      "description": "Những đảo đá vôi nhô lên giữa mặt vịnh xanh, chụp từ trên thuyền."
+      "description": "Limestone islands rise out of the green water of the bay, taken from a boat."
     },
     {
-      "title": "Sen trong hồ",
+      "title": "Lotus in the pond",
       "category": "thien-nhien",
       "file": "thien-nhien-ho-sen.jpg",
       "seller": "lan@shareshot.vn",
-      "description": "Đóa sen hồng nở giữa lá xanh, ánh sáng dịu buổi sáng."
+      "description": "A pink lotus opens among green leaves in soft morning light."
     },
     {
-      "title": "Bàn làm việc với máy tính",
+      "title": "Desk with a computer",
       "category": "van-phong",
       "file": "van-phong-ban-lam-viec.jpg",
       "seller": "minh@shareshot.vn",
-      "description": "Một người làm việc tại bàn với màn hình, bàn phím và chuột, khung cảnh văn phòng gọn gàng."
+      "description": "Someone at work with a screen, keyboard and mouse at a tidy desk."
     },
     {
-      "title": "Văn phòng không gian mở",
+      "title": "Open-plan office",
       "category": "van-phong",
       "file": "van-phong-khong-gian-mo.jpg",
       "seller": "lan@shareshot.vn",
-      "description": "Dãy bàn làm việc trong một văn phòng mở, có chiếc bóng bay đỏ làm điểm nhấn."
+      "description": "Rows of desks in an open office, with a red balloon that stands out."
     },
     {
-      "title": "Phở bò",
+      "title": "Beef pho",
       "category": "do-an",
       "file": "do-an-pho-bo.jpg",
       "seller": "minh@shareshot.vn",
-      "description": "Tô phở bò đặc biệt với nạm, gầu và bò viên, kèm rau thơm."
+      "description": "A bowl of special beef pho with brisket, flank and meatballs, served with fresh herbs."
     },
     {
-      "title": "Bánh mì",
+      "title": "Banh mi",
       "category": "do-an",
       "file": "do-an-banh-mi.jpg",
       "seller": "lan@shareshot.vn",
-      "description": "Ổ bánh mì kẹp thịt, đồ chua và rau mùi, chụp cận cảnh."
+      "description": "A banh mi filled with meat, pickles and coriander, close up."
     }
   ]
 }

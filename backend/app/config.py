@@ -12,10 +12,10 @@ DEFAULT_DB_PATH = ROOT_DIR / "backend" / "data" / "shareshot.db"
 DEFAULT_UPLOAD_DIR = ROOT_DIR / "backend" / "data" / "uploads"
 
 CATEGORIES = {
-    "vo-tri": "Vô tri",
-    "thien-nhien": "Thiên nhiên",
-    "van-phong": "Văn phòng",
-    "do-an": "Đồ ăn",
+    "vo-tri": "Objects",
+    "thien-nhien": "Nature",
+    "van-phong": "Office",
+    "do-an": "Food",
 }
 
 TOKEN_COOKIE = "ss_token"

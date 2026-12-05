@@ -9,14 +9,16 @@ from backend.app.rules import (
     check_checkout,
     check_image,
     mask_email,
+    rank_creators,
+    rank_photos,
 )
 
 BUYER = 1
 FOUND = {
-    10: CartPhoto(10, "Phở bò", seller_id=2, hidden=False),
-    11: CartPhoto(11, "Bánh mì", seller_id=3, hidden=False),
-    12: CartPhoto(12, "Ảnh của tôi", seller_id=BUYER, hidden=False),
-    13: CartPhoto(13, "Ảnh đã ẩn", seller_id=2, hidden=True),
+    10: CartPhoto(10, "Beef pho", seller_id=2, hidden=False),
+    11: CartPhoto(11, "Banh mi", seller_id=3, hidden=False),
+    12: CartPhoto(12, "My own shot", seller_id=BUYER, hidden=False),
+    13: CartPhoto(13, "Hidden photo", seller_id=2, hidden=True),
 }
 
 
@@ -32,13 +34,13 @@ def test_total_is_one_sharecoin_per_photo():
 @pytest.mark.parametrize(
     ("photo_ids", "already", "balance", "message"),
     [
-        ([], set(), 100, "trống"),
-        ([10, 10], set(), 100, "một lần"),
-        ([99], set(), 100, "không còn"),
-        ([13], set(), 100, "không còn"),
-        ([12], set(), 100, "chính mình"),
-        ([10], {10}, 100, "đã mua"),
-        ([10, 11], set(), 1, "Không đủ ShareCoin"),
+        ([], set(), 100, "empty"),
+        ([10, 10], set(), 100, "only once"),
+        ([99], set(), 100, "no longer available"),
+        ([13], set(), 100, "no longer available"),
+        ([12], set(), 100, "own shot"),
+        ([10], {10}, 100, "already voted"),
+        ([10, 11], set(), 1, "Not enough ShareCoin"),
     ],
 )
 def test_checkout_refusals(photo_ids, already, balance, message):
@@ -63,11 +65,31 @@ def test_check_image_accepts_jpg_and_png_by_content():
 @pytest.mark.parametrize(
     ("data", "message"),
     [
-        (b"", "chọn"),
-        (b"GIF89a....", "JPG hoặc PNG"),
+        (b"", "choose"),
+        (b"GIF89a....", "JPG or PNG"),
         (b"\xff\xd8\xff" + b"\x00" * MAX_UPLOAD_BYTES, "5 MB"),
     ],
 )
 def test_check_image_refusals(data, message):
     with pytest.raises(RuleError, match=message):
         check_image(data)
+
+
+def test_photos_rank_by_votes_then_shared_first():
+    photos = [
+        {"id": 1, "votes": 2, "created_at": "2026-12-05T10:00:00+00:00"},
+        {"id": 2, "votes": 5, "created_at": "2026-12-05T11:00:00+00:00"},
+        {"id": 3, "votes": 2, "created_at": "2026-12-05T09:00:00+00:00"},
+        {"id": 4, "votes": 2, "created_at": "2026-12-05T09:00:00+00:00"},
+    ]
+    ranked = rank_photos(photos)
+    assert [(p["id"], p["rank"]) for p in ranked] == [(2, 1), (3, 2), (4, 3), (1, 4)]
+
+
+def test_creators_rank_by_votes_received():
+    creators = [
+        {"email": "b@x.vn", "votes": 3, "shots": 1},
+        {"email": "a@x.vn", "votes": 3, "shots": 2},
+        {"email": "c@x.vn", "votes": 7, "shots": 1},
+    ]
+    assert [c["email"] for c in rank_creators(creators)] == ["c@x.vn", "a@x.vn", "b@x.vn"]
