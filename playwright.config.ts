@@ -1,0 +1,35 @@
+import { defineConfig } from '@playwright/test';
+
+const API_PORT = 8010;
+const WEB_PORT = 5183;
+
+export default defineConfig({
+  testDir: './e2e',
+  timeout: 60_000,
+  fullyParallel: false,
+  workers: 1,
+  reporter: [['list']],
+  use: {
+    baseURL: `http://127.0.0.1:${WEB_PORT}`,
+    channel: 'chrome',
+    trace: 'retain-on-failure',
+  },
+  projects: [{ name: 'chrome', use: { channel: 'chrome' } }],
+  webServer: [
+    {
+      // Own database, reset to the sample data, so the test never touches your data.
+      command: `uv run python -m backend.serve ${API_PORT}`,
+      url: `http://127.0.0.1:${API_PORT}/api/meta`,
+      env: { TO_DB_PATH: 'e2e/.tmp/e2e.db', TO_RESET_DB: '1' },
+      reuseExistingServer: false,
+      timeout: 120_000,
+    },
+    {
+      command: `npm run dev -w frontend -- --port ${WEB_PORT} --strictPort --host 127.0.0.1`,
+      url: `http://127.0.0.1:${WEB_PORT}`,
+      env: { VITE_API_TARGET: `http://127.0.0.1:${API_PORT}` },
+      reuseExistingServer: false,
+      timeout: 120_000,
+    },
+  ],
+});

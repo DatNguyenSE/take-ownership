@@ -1,0 +1,158 @@
+@import 'tailwindcss';
+
+/* ---------- Brand tokens (docs/BRAND.md) ---------- */
+@theme {
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --font-serif: 'TO Serif VN', 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
+
+  --color-sea: #06d6a0;
+  --color-sea-ink: #04785a;
+  --color-sea-soft: #dcf8ef;
+  --color-marigold: #ffc145;
+  --color-marigold-ink: #8a5a00;
+  --color-marigold-soft: #fff3d6;
+  --color-coral: #f78c6b;
+  --color-coral-ink: #a8431f;
+  --color-coral-soft: #fde6de;
+  --color-cerulean: #118ab2;
+  --color-cerulean-ink: #0b6888;
+  --color-cerulean-soft: #dceef5;
+  --color-raspberry: #ef476f;
+  --color-raspberry-ink: #b8193f;
+  --color-raspberry-soft: #fde0e7;
+
+  --color-midnight: #073b4c;
+  --color-midnight-2: #0a4a5f;
+  --color-deep: #04232e;
+  --color-mist: #cdd8db;
+
+  --color-page: #f0f4f5;
+  --color-sunk: #e6edef;
+  --color-ink: #073b4c;
+  --color-ink-soft: #46666f;
+  --color-ink-faint: #7f979e;
+  --color-line: #dde6e8;
+
+  --radius-4xl: 2rem;
+
+  --shadow-soft: 0 1px 2px rgb(7 59 76 / 0.04), 0 10px 30px -14px rgb(7 59 76 / 0.16);
+  --shadow-lift: 0 2px 6px rgb(7 59 76 / 0.06), 0 24px 48px -20px rgb(7 59 76 / 0.32);
+
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Instrument Serif has no Vietnamese tone glyphs (e.g. "ế"). Borrow a system serif for those code points only. */
+@font-face {
+  font-family: 'TO Serif VN';
+  font-style: italic;
+  src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'), local('Times Italic'), local('Noto Serif Italic');
+  unicode-range: U+0300-0301, U+0303, U+0309, U+0323, U+1EA0-1EF9;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply tracking-tight text-balance;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-cerulean;
+  }
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+/* ---------- Small set of reusable pieces ---------- */
+@layer components {
+  .panel {
+    @apply rounded-3xl bg-white shadow-soft;
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold whitespace-nowrap transition duration-150 select-none active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 disabled:active:translate-y-0;
+  }
+  .btn-primary {
+    @apply bg-sea text-midnight hover:bg-[#05c491];
+  }
+  .btn-dark {
+    @apply bg-midnight text-white hover:bg-midnight-2;
+  }
+  .btn-soft {
+    @apply bg-sunk text-ink hover:bg-[#d9e3e6];
+  }
+  .btn-danger {
+    @apply bg-raspberry text-white hover:bg-[#dc3a61];
+  }
+  .btn-lg {
+    @apply min-h-13 px-7 text-base;
+  }
+  .btn-sm {
+    @apply min-h-9 px-4 text-xs;
+  }
+
+  .icon-btn {
+    @apply inline-grid size-9 cursor-pointer place-items-center rounded-xl text-ink-soft transition hover:bg-sunk hover:text-ink;
+  }
+
+  .chip {
+    @apply inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full bg-sunk px-4 text-sm font-medium text-ink transition hover:bg-[#d9e3e6] aria-pressed:bg-midnight aria-pressed:text-white;
+  }
+
+  .field-label {
+    @apply mb-2 block text-sm font-semibold text-ink;
+  }
+  .input {
+    @apply block min-h-12 w-full rounded-xl border-2 border-transparent bg-sunk px-4 py-3 text-ink transition placeholder:text-ink-faint focus:border-cerulean focus:bg-white focus:outline-none disabled:cursor-not-allowed disabled:opacity-55 aria-invalid:border-raspberry aria-invalid:bg-[#fff5f7];
+  }
+  .select {
+    @apply min-h-10 cursor-pointer appearance-none rounded-xl bg-sunk bg-[length:12px] bg-[right_14px_center] bg-no-repeat pr-10 pl-4 text-sm font-medium text-ink disabled:cursor-not-allowed disabled:opacity-50;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23073B4C' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+  .field-error {
+    @apply mt-2 text-sm font-medium text-raspberry-ink;
+  }
+
+  .money {
+    @apply font-mono whitespace-nowrap tabular-nums tracking-tight;
+  }
+
+  .eyebrow {
+    @apply text-sm font-medium text-ink-soft;
+  }
+
+  .table-base {
+    @apply w-full border-collapse text-sm;
+  }
+  .table-base th {
+    @apply px-4 py-3 text-left text-xs font-semibold whitespace-nowrap text-ink-soft;
+  }
+  .table-base td {
+    @apply px-4 py-3.5 align-middle;
+  }
+  .table-base tbody tr {
+    @apply shadow-[inset_0_1px_0_var(--color-line)] transition-colors hover:bg-[#f7fafa];
+  }
+}
