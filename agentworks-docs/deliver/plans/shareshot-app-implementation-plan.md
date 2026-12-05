@@ -99,7 +99,7 @@ Cart lives in the browser (`localStorage`, per signed-in email), so it survives 
 - [x] Step 24: leaderboard: `rules.rank_photos` and `rules.rank_creators` (pure, R-9), `services.leaderboard`, `GET /api/leaderboard`, and the photo's rank in `GET /api/photos/{id}`. Update pytest for the English messages and add leaderboard tests.
 - [x] Step 25: frontend in English with vote wording: labels, validation, header (Explore, Leaderboard, My shots, My votes, Admin, Basket), all pages, `index.html` (`lang="en"`). (Done. Routes also moved to English slugs: `/photo/:id`, `/basket`, `/vote`, `/votes/:code`, `/sign-in`, `/sign-up`, `/my-shots`, `/my-votes`, `/leaderboard`, `/admin/votes`, `/admin/accounts`. Steps 25 and 26 share one commit because the home page uses the leaderboard API.)
 - [x] Step 26: `LeaderboardPage.tsx` (top photos with medals, top creators) and the "Top voted" block on Home; hero copy that says share and vote.
-- [ ] Step 27: Vitest and the Playwright test in English; the e2e also checks the leaderboard after voting. Run `npm test` and the type check.
+- [x] Step 27: Vitest and the Playwright test in English; the e2e also checks the leaderboard after voting. Run `npm test` and the type check. (Done: type check clean; Vitest 10, pytest 34, Playwright 1 passed.)
 - [ ] Step 28: steering, `SUBMISSION.md` and the code summary in English for version 2.
 
 ## Out of scope
