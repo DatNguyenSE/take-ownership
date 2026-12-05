@@ -9,18 +9,19 @@ package.json          root npm scripts: dev, seed, test; frontend/ is a workspac
 pyproject.toml        Python project for backend/, managed by uv
 uv.lock
 backend/
-  app/                FastAPI app: main.py, db.py, models, routes, rules (shipping, stock)
-  seed.py             loads seed/seed-products.json into a fresh database
+  app/                FastAPI app: main.py, db.py, schemas, routes, rules (capacity, duplicates)
+  sample_data.json    the 6 sample sessions
+  seed.py             loads sample_data.json into a fresh database
   tests/              pytest
 frontend/
   src/
-    pages/            Home, Product, Cart, Checkout, Confirmation, AdminProducts, AdminOrders
-    components/       shared UI: header with cart count, grade badge, battery bar, money
+    pages/            Home, SessionPage, Confirmation, AdminSessions, AdminRegistrations
+    components/       shared UI: header, track badge, seats left, time range
     api.ts            calls to the backend's JSON API
   tests/              Vitest
-e2e/                  Playwright test for placing an order
-docs/                 requirements, tech stack, brand (read only)
-seed/                 sample data and device photos (read only)
+e2e/                  Playwright test for registering
+docs/                 the original challenge brief, stack and brand (read only)
+seed/                 the original shop sample data (read only, not used)
 SUBMISSION.md         written at the end
 ```
 
