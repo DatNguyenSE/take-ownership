@@ -85,9 +85,9 @@ Cart lives in the browser (`localStorage`, per signed-in email), so it survives 
 - [x] Step 17: run `npm test` and `npm run typecheck -w frontend`; fix failures.
 
 ### Group F: docs (commit "Docs: ShareShot steering, submission and code summary")
-- [ ] Step 18: rewrite `.kiro/steering/product.md`, `tech.md`, `structure.md` for ShareShot. Rename `package.json` and `pyproject.toml` names and descriptions. Remove the unused `lucide-react` dependency.
-- [ ] Step 19: rewrite `SUBMISSION.md` (URL, sample accounts, extras, what isn't finished, setup).
-- [ ] Step 20: write `agentworks-docs/deliver/shareshot-app/code/code-summary.md` (files created and modified, where each FR and R lives).
+- [x] Step 18: rewrite `.kiro/steering/product.md`, `tech.md`, `structure.md` for ShareShot. Rename `package.json` and `pyproject.toml` names and descriptions. Remove the unused `lucide-react` dependency.
+- [x] Step 19: rewrite `SUBMISSION.md` (URL, sample accounts, extras, what isn't finished, setup).
+- [x] Step 20: write `agentworks-docs/deliver/shareshot-app/code/code-summary.md` (files created and modified, where each FR and R lives).
 
 ## Out of scope
 

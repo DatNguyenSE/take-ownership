@@ -1,8 +1,8 @@
-{
-  "name": "take-ownership",
+﻿{
+  "name": "shareshot",
   "private": true,
   "version": "0.1.0",
-  "description": "Take Ownership web shop: refurbished laptops, phones and tablets",
+  "description": "ShareShot: a photo shop paid in ShareCoin",
   "workspaces": [
     "frontend"
   ],

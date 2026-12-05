@@ -1,7 +1,7 @@
-[project]
-name = "take-ownership-backend"
+﻿[project]
+name = "shareshot-backend"
 version = "0.1.0"
-description = "Take Ownership web shop backend"
+description = "ShareShot backend: photos paid in ShareCoin"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi>=0.115",
