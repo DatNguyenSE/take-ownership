@@ -1,0 +1,70 @@
+{
+  "sessions": [
+    {
+      "id": 1,
+      "title": "Đón khách và check-in",
+      "track": "Networking",
+      "start_time": "09:00",
+      "end_time": "09:45",
+      "room": "Sảnh tầng 26",
+      "host": "Ban tổ chức",
+      "capacity": 120,
+      "description": "Nhận thẻ tên, gặp gỡ các đội khác và ổn định chỗ ngồi trước giờ bắt đầu."
+    },
+    {
+      "id": 2,
+      "title": "Công bố đề Build Time",
+      "track": "Keynote",
+      "start_time": "09:45",
+      "end_time": "09:55",
+      "room": "Phòng chính",
+      "host": "Ban tổ chức",
+      "capacity": 100,
+      "description": "Ban tổ chức công bố đề bài và quy định của phần thi Build Time."
+    },
+    {
+      "id": 3,
+      "title": "Build Time: 90 phút với Kiro",
+      "track": "Build",
+      "start_time": "09:55",
+      "end_time": "11:25",
+      "room": "Phòng chính",
+      "host": "Ban giám khảo",
+      "capacity": 60,
+      "description": "Các đội dùng Kiro và AgentWorks để làm một ứng dụng hoàn chỉnh trong 90 phút."
+    },
+    {
+      "id": 4,
+      "title": "Lucky Spin",
+      "track": "Networking",
+      "start_time": "11:25",
+      "end_time": "11:40",
+      "room": "Phòng chính",
+      "host": "Ban tổ chức",
+      "capacity": 100,
+      "description": "Vòng quay may mắn với quà tặng từ ban tổ chức cho người tham dự."
+    },
+    {
+      "id": 5,
+      "title": "Công bố kết quả và trao giải",
+      "track": "Keynote",
+      "start_time": "11:40",
+      "end_time": "12:00",
+      "room": "Phòng chính",
+      "host": "Ban giám khảo",
+      "capacity": 100,
+      "description": "Ban giám khảo công bố các đội thắng giải và trao giải."
+    },
+    {
+      "id": 6,
+      "title": "Workshop: AgentWorks từ yêu cầu đến code",
+      "track": "Workshop",
+      "start_time": "13:30",
+      "end_time": "15:00",
+      "room": "Phòng B",
+      "host": "AWS Study Group",
+      "capacity": 3,
+      "description": "Thực hành AgentWorks từ bước viết yêu cầu đến khi có code chạy được. Lớp nhỏ, chỉ có 3 chỗ."
+    }
+  ]
+}

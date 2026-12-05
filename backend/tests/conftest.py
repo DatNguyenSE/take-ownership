@@ -16,11 +16,5 @@ def client(tmp_path, monkeypatch):
     db.dispose_engine()
 
 
-@pytest.fixture()
-def customer():
-    return {
-        "name": "Nguyễn Văn A",
-        "phone": "0901234567",
-        "email": "a@example.com",
-        "address": "1 Lê Lợi, Quận 1",
-    }
+def attendee(phone: str = "0901234567", session_id: int = 6) -> dict:
+    return {"session_id": session_id, "name": "Nguyễn Văn A", "phone": phone, "email": "a@example.com"}

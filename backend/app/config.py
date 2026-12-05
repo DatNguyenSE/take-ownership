@@ -6,15 +6,12 @@ from functools import lru_cache
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
-SEED_DIR = ROOT_DIR / "seed"
-SEED_FILE = SEED_DIR / "seed-products.json"
-IMAGES_DIR = SEED_DIR / "images"
-DEFAULT_DB_PATH = ROOT_DIR / "backend" / "data" / "shop.db"
+SAMPLE_FILE = ROOT_DIR / "backend" / "sample_data.json"
+DEFAULT_DB_PATH = ROOT_DIR / "backend" / "data" / "party.db"
 
-CATEGORIES_WITH_BATTERY = {"laptop", "dien-thoai", "may-tinh-bang"}
-GRADES = ("A", "B", "C", "Parts")
-ORDER_STATUSES = ("New", "Shipping", "Completed", "Cancelled")
-LOW_STOCK_LIMIT = 3
+EVENT_DATE = "05/12/2026"
+TRACKS = ("Keynote", "Workshop", "Build", "Networking")
+STATUSES = ("Registered", "Checked in", "Cancelled")
 
 
 def db_path() -> Path:
@@ -23,9 +20,5 @@ def db_path() -> Path:
 
 
 @lru_cache
-def seed_data() -> dict:
-    return json.loads(SEED_FILE.read_text(encoding="utf-8"))
-
-
-def category_slugs() -> set[str]:
-    return {c["slug"] for c in seed_data()["categories"]}
+def sample_sessions() -> list[dict]:
+    return json.loads(SAMPLE_FILE.read_text(encoding="utf-8"))["sessions"]
