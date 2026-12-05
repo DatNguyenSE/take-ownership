@@ -1,42 +1,69 @@
-export type Track = 'Keynote' | 'Workshop' | 'Build' | 'Networking';
-export type Status = 'Registered' | 'Checked in' | 'Cancelled';
+export type CategoryId = 'vo-tri' | 'thien-nhien' | 'van-phong' | 'do-an';
 
-export const TRACKS: Track[] = ['Keynote', 'Workshop', 'Build', 'Networking'];
+export interface Me {
+  email: string;
+  balance: number;
+  is_admin: boolean;
+}
 
-export interface Session {
+export interface Buyer {
+  email: string;
+  created_at: string;
+}
+
+export interface Photo {
   id: number;
   title: string;
-  track: Track;
-  start_time: string;
-  end_time: string;
-  room: string;
-  host: string;
-  capacity: number;
+  category: CategoryId;
+  category_label: string;
   description: string;
-  taken: number;
-  seats_left: number;
+  price: number;
+  seller: string;
+  coins_earned: number;
+  is_mine: boolean;
+  purchased: boolean;
+  hidden: boolean;
+  image_url: string;
+  buyers?: Buyer[];
 }
 
-export interface SessionInput {
-  title: string;
-  track: Track;
-  start_time: string;
-  end_time: string;
-  room: string;
-  host: string;
-  capacity: number;
-  description: string;
+export interface Purchase extends Photo {
+  order_code: string;
+  bought_at: string;
 }
 
-export interface Registration {
+export interface MyPhotos {
+  total_earned: number;
+  photos: (Photo & { buyers: Buyer[] })[];
+}
+
+export interface Order {
   code: string;
-  name: string;
-  phone: string;
-  email: string;
-  session_id: number;
-  session_title: string;
-  start_time: string;
-  end_time: string;
-  status: Status;
+  total: number;
   created_at: string;
+  balance: number;
+  photos: { id: number; title: string; price: number; image_url: string }[];
+}
+
+export interface AdminOrder {
+  code: string;
+  total: number;
+  created_at: string;
+  buyer: string;
+  photo_count: number;
+}
+
+export interface AdminUser {
+  email: string;
+  balance: number;
+  is_admin: boolean;
+  photos_posted: number;
+  photos_bought: number;
+}
+
+export interface PhotoEdit {
+  title: string;
+  category: CategoryId;
+  description: string;
+  hidden: boolean;
 }

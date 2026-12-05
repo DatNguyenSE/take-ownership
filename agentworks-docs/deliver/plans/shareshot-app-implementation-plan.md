@@ -70,10 +70,10 @@ Cart lives in the browser (`localStorage`, per signed-in email), so it survives 
 - [x] Step 8: rewrite `backend/tests/conftest.py`, `backend/tests/test_rules.py`, `backend/tests/test_api.py`: R-1 to R-8, search and filter, masked emails, 401 and 403, upload checks, seed counts. Run `uv run pytest`.
 
 ### Group C: frontend store and checkout (commit "Frontend: sign-in, store, photo page, cart and checkout")
-- [ ] Step 9: rewrite `frontend/src/types.ts`, `frontend/src/api.ts`; new `frontend/src/lib/cart.ts` (localStorage cart) and `frontend/src/lib/auth.tsx` (current user via TanStack Query); update `frontend/src/lib/validation.ts` and `frontend/src/lib/labels.ts`.
-- [ ] Step 10: rewrite `frontend/src/components/Header.tsx` (cart count, balance, email, links); replace `SessionBits.tsx` with `PhotoBits.tsx` (category badge, coin amount, photo card).
-- [ ] Step 11: pages `Home.tsx`, `PhotoPage.tsx`, `CartPage.tsx`, `CheckoutPage.tsx`, `OrderPage.tsx`, `LoginPage.tsx`, `RegisterPage.tsx`; routes in `App.tsx`. Remove `SessionPage.tsx` and `Confirmation.tsx`. `data-testid` on buttons, inputs and links.
-- [ ] Step 12: `frontend/vite.config.ts` proxy keeps `/api` only. Page title and description in `frontend/index.html`.
+- [x] Step 9: rewrite `frontend/src/types.ts`, `frontend/src/api.ts`; new `frontend/src/lib/cart.ts` (localStorage cart) and `frontend/src/lib/auth.tsx` (current user via TanStack Query); update `frontend/src/lib/validation.ts` and `frontend/src/lib/labels.ts`.
+- [x] Step 10: rewrite `frontend/src/components/Header.tsx` (cart count, balance, email, links); replace `SessionBits.tsx` with `PhotoBits.tsx` (category badge, coin amount, photo card).
+- [x] Step 11: pages `Home.tsx`, `PhotoPage.tsx`, `CartPage.tsx`, `CheckoutPage.tsx`, `OrderPage.tsx`, `LoginPage.tsx`, `RegisterPage.tsx`; routes in `App.tsx`. Remove `SessionPage.tsx` and `Confirmation.tsx`. `data-testid` on buttons, inputs and links. (Done. Sign-in and sign-up share one `AuthPage.tsx` instead of two files, and the cart and current-user code is in `lib/session.tsx`. The old admin pages fail the type check until Group D replaces them; Vite does not load them.)
+- [x] Step 12: `frontend/vite.config.ts` proxy keeps `/api` only. Page title and description in `frontend/index.html`.
 
 ### Group D: seller area and admin (commit "Frontend: my photos, seller area and admin pages")
 - [ ] Step 13: `MyPhotosPage.tsx` ("Ảnh của tôi") and `MyShopPage.tsx` ("Gian hàng của tôi", upload form and sold photos with full buyer emails).

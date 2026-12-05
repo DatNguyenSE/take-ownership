@@ -1,12 +1,13 @@
 import { useEffect } from 'react';
 import { Link, Outlet, Route, Routes, useLocation } from 'react-router';
 import { Footer, Header } from './components/Header';
-import { AdminRegistrations } from './pages/AdminRegistrations';
-import { AdminSessionForm } from './pages/AdminSessionForm';
-import { AdminSessions } from './pages/AdminSessions';
-import { Confirmation } from './pages/Confirmation';
+import { RequireUser } from './lib/session';
+import { AuthPage } from './pages/AuthPage';
+import { CartPage } from './pages/CartPage';
+import { CheckoutPage } from './pages/CheckoutPage';
 import { Home } from './pages/Home';
-import { SessionPage } from './pages/SessionPage';
+import { OrderPage } from './pages/OrderPage';
+import { PhotoPage } from './pages/PhotoPage';
 
 function Layout() {
   return (
@@ -23,7 +24,10 @@ function Layout() {
 function NotFound() {
   return (
     <p className="panel p-6">
-      Không có trang này. <Link to="/" className="font-semibold underline">Về lịch phiên</Link>
+      Không có trang này.{' '}
+      <Link to="/" className="font-semibold underline">
+        Về cửa hàng
+      </Link>
     </p>
   );
 }
@@ -43,12 +47,12 @@ export function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="phien/:id" element={<SessionPage />} />
-          <Route path="dang-ky/:code" element={<Confirmation />} />
-          <Route path="admin" element={<AdminSessions />} />
-          <Route path="admin/phien/moi" element={<AdminSessionForm />} />
-          <Route path="admin/phien/:id" element={<AdminSessionForm />} />
-          <Route path="admin/dang-ky" element={<AdminRegistrations />} />
+          <Route path="anh/:id" element={<PhotoPage />} />
+          <Route path="gio-hang" element={<CartPage />} />
+          <Route path="thanh-toan" element={<RequireUser><CheckoutPage /></RequireUser>} />
+          <Route path="don-hang/:code" element={<RequireUser><OrderPage /></RequireUser>} />
+          <Route path="dang-nhap" element={<AuthPage mode="login" />} />
+          <Route path="dang-ky" element={<AuthPage mode="register" />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

@@ -1,4 +1,4 @@
-import tailwindcss from '@tailwindcss/vite';
+﻿import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
@@ -10,7 +10,6 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': apiTarget,
-      '/images': apiTarget,
     },
   },
   test: {

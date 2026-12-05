@@ -1,18 +1,27 @@
-import type { Status, Track } from '../types';
+import type { CategoryId } from '../types';
 
-export const TRACK_STYLE: Record<Track, string> = {
-  Keynote: 'bg-sea-soft text-sea-ink',
-  Workshop: 'bg-marigold-soft text-marigold-ink',
-  Build: 'bg-coral-soft text-coral-ink',
-  Networking: 'bg-cerulean-soft text-cerulean-ink',
+export const CATEGORIES: { id: CategoryId; label: string }[] = [
+  { id: 'vo-tri', label: 'Vô tri' },
+  { id: 'thien-nhien', label: 'Thiên nhiên' },
+  { id: 'van-phong', label: 'Văn phòng' },
+  { id: 'do-an', label: 'Đồ ăn' },
+];
+
+export const CATEGORY_STYLE: Record<CategoryId, string> = {
+  'vo-tri': 'bg-sea-soft text-sea-ink',
+  'thien-nhien': 'bg-marigold-soft text-marigold-ink',
+  'van-phong': 'bg-coral-soft text-coral-ink',
+  'do-an': 'bg-cerulean-soft text-cerulean-ink',
 };
 
-export const STATUS_LABEL: Record<Status, string> = {
-  Registered: 'Đã đăng ký',
-  'Checked in': 'Đã check-in',
-  Cancelled: 'Đã hủy',
-};
+export function coins(n: number): string {
+  return `${n} ShareCoin`;
+}
 
-export function seatsLabel(seatsLeft: number): string {
-  return seatsLeft <= 0 ? 'Hết chỗ' : `Còn ${seatsLeft} chỗ`;
+export function soldLabel(n: number): string {
+  return n === 0 ? 'Chưa có lượt mua' : `${n} lượt mua`;
+}
+
+export function formatDate(iso: string): string {
+  return new Date(iso).toLocaleString('vi-VN');
 }

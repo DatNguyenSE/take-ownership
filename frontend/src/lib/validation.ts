@@ -1,32 +1,28 @@
 import { z } from 'zod';
 
-const required = (message: string) => z.string().trim().min(1, message);
-const time = z.string().trim().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Nhập giờ theo dạng HH:MM');
+export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 
-export const registrationSchema = z.object({
-  name: required('Vui lòng nhập họ tên'),
-  phone: required('Vui lòng nhập số điện thoại').regex(/^0\d{9}$/, 'Số điện thoại gồm 10 chữ số, bắt đầu bằng 0'),
-  email: required('Vui lòng nhập email').regex(/^[^@\s]+@[^@\s]+\.[^@\s]+$/, 'Email theo dạng ten@domain.com'),
+export const credentialsSchema = z.object({
+  email: z
+    .string()
+    .trim()
+    .min(1, 'Vui lòng nhập email')
+    .regex(/^[^@\s]+@[^@\s]+\.[^@\s]+$/, 'Email theo dạng ten@domain.com'),
+  password: z.string().refine((v) => v.trim().length > 0, 'Vui lòng nhập mật khẩu'),
 });
-export type RegistrationForm = z.infer<typeof registrationSchema>;
+export type CredentialsForm = z.infer<typeof credentialsSchema>;
 
-export const sessionSchema = z
-  .object({
-    title: required('Vui lòng nhập tên phiên'),
-    track: z.enum(['Keynote', 'Workshop', 'Build', 'Networking']),
-    start_time: time,
-    end_time: time,
-    room: required('Vui lòng nhập phòng'),
-    host: required('Vui lòng nhập người dẫn'),
-    capacity: z
-      .string()
-      .trim()
-      .regex(/^\d+$/, 'Nhập một số nguyên')
-      .refine((v) => Number(v) >= 1, 'Sức chứa phải từ 1 trở lên'),
-    description: z.string(),
-  })
-  .refine((v) => v.end_time > v.start_time, {
-    message: 'Giờ kết thúc phải sau giờ bắt đầu',
-    path: ['end_time'],
-  });
-export type SessionForm = z.infer<typeof sessionSchema>;
+export const photoSchema = z.object({
+  title: z.string().trim().min(1, 'Vui lòng nhập tên ảnh'),
+  category: z.enum(['vo-tri', 'thien-nhien', 'van-phong', 'do-an'], 'Chọn một thể loại'),
+  description: z.string(),
+});
+export type PhotoForm = z.infer<typeof photoSchema>;
+
+/** Same checks as the server: a JPG or PNG of at most 5 MB. Returns an error message or null. */
+export function checkImageFile(file: File | undefined | null): string | null {
+  if (!file) return 'Vui lòng chọn một file ảnh.';
+  if (!['image/jpeg', 'image/png'].includes(file.type)) return 'Chỉ nhận ảnh JPG hoặc PNG.';
+  if (file.size > MAX_UPLOAD_BYTES) return 'Ảnh tối đa 5 MB.';
+  return null;
+}
