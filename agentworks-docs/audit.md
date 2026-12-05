@@ -307,3 +307,10 @@ mua cong thuc"
 **Context**: DELIVER - Implementation approval gate still open; Infrastructure Design proposed.
 
 ---
+## Deployment - Round 2
+**Timestamp**: 2026-12-05T18:14:24Z
+**User Message**: "ok hướng dẫn tôi đi hay deploy bằng terraform hay cloudformat cho dễ tôi chỉ cần duy trì 2 ngày thôi à."
+**Agent Reply**: "Checked the machine: AWS CLI 2.36 signed in as arn:aws:iam::631245465018:user/fasd-AdminUser in ap-southeast-1, Terraform 1.17, no Vercel or Supabase CLI. Recommended CloudFormation with one EC2 instance and CloudFront: keeps SQLite (TECH_STACK), little code change, one-command cleanup, estimated 1 to 2 USD for 2 days. Wrote deploy-questions-2.md with the comparison and three questions, including explicit consent before creating billable resources. Round 1 answers are superseded if the user picks CloudFormation."
+**Context**: DELIVER - Infrastructure Design (added), waiting for answers.
+
+---
