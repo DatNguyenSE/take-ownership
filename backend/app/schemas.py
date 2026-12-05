@@ -1,115 +1,64 @@
-"""Request and response shapes for the JSON API."""
+"""Request shapes for the JSON API, with Vietnamese validation messages."""
 
 import re
 
-from pydantic import BaseModel, field_validator, model_validator
+from pydantic import BaseModel, field_validator
 
-from .config import TRACKS
+from .config import CATEGORIES
 
-TIME_RE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
-PHONE_RE = re.compile(r"^0\d{9}$")
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
-def _required(value: str) -> str:
+def _required(value: str, message: str = "Vui lòng nhập thông tin này") -> str:
     value = (value or "").strip()
     if not value:
-        raise ValueError("Vui lòng nhập thông tin này")
+        raise ValueError(message)
     return value
 
 
-class Session(BaseModel):
-    id: int
-    title: str
-    track: str
-    start_time: str
-    end_time: str
-    room: str
-    host: str
-    capacity: int
-    description: str
-    taken: int
-    seats_left: int
+class Credentials(BaseModel):
+    email: str
+    password: str
 
-
-class SessionInput(BaseModel):
-    title: str
-    track: str
-    start_time: str
-    end_time: str
-    room: str
-    host: str
-    capacity: int
-    description: str = ""
-
-    @field_validator("title", "room", "host")
+    @field_validator("email")
     @classmethod
-    def _text(cls, v: str) -> str:
-        return _required(v)
-
-    @field_validator("track")
-    @classmethod
-    def _track(cls, v: str) -> str:
-        if v not in TRACKS:
-            raise ValueError("Chọn một nhóm có trong danh sách")
+    def _email(cls, v: str) -> str:
+        v = _required(v, "Vui lòng nhập email").lower()
+        if not EMAIL_RE.match(v):
+            raise ValueError("Email theo dạng ten@domain.com")
         return v
 
-    @field_validator("start_time", "end_time")
+    @field_validator("password")
     @classmethod
-    def _time(cls, v: str) -> str:
-        v = (v or "").strip()
-        if not TIME_RE.match(v):
-            raise ValueError("Nhập giờ theo dạng HH:MM")
+    def _password(cls, v: str) -> str:
+        if not (v or "").strip():
+            raise ValueError("Vui lòng nhập mật khẩu")
+        return v
+
+
+class CheckoutRequest(BaseModel):
+    photo_ids: list[int]
+
+
+class PhotoUpdate(BaseModel):
+    title: str
+    category: str
+    description: str = ""
+    hidden: bool = False
+
+    @field_validator("title")
+    @classmethod
+    def _title(cls, v: str) -> str:
+        return _required(v, "Vui lòng nhập tên ảnh")
+
+    @field_validator("category")
+    @classmethod
+    def _category(cls, v: str) -> str:
+        if v not in CATEGORIES:
+            raise ValueError("Chọn một thể loại có trong danh sách")
         return v
 
     @field_validator("description")
     @classmethod
     def _description(cls, v: str) -> str:
         return (v or "").strip()
-
-    @model_validator(mode="after")
-    def _end_after_start(self):
-        if self.end_time <= self.start_time:
-            raise ValueError("Giờ kết thúc phải sau giờ bắt đầu")
-        return self
-
-
-class RegistrationRequest(BaseModel):
-    session_id: int
-    name: str
-    phone: str
-    email: str
-
-    @field_validator("name")
-    @classmethod
-    def _name(cls, v: str) -> str:
-        return _required(v)
-
-    @field_validator("phone")
-    @classmethod
-    def _phone(cls, v: str) -> str:
-        v = _required(v).replace(" ", "")
-        if not PHONE_RE.match(v):
-            raise ValueError("Số điện thoại gồm 10 chữ số, bắt đầu bằng 0")
-        return v
-
-    @field_validator("email")
-    @classmethod
-    def _email(cls, v: str) -> str:
-        v = _required(v)
-        if not EMAIL_RE.match(v):
-            raise ValueError("Email theo dạng ten@domain.com")
-        return v
-
-
-class Registration(BaseModel):
-    code: str
-    name: str
-    phone: str
-    email: str
-    session_id: int
-    session_title: str
-    start_time: str
-    end_time: str
-    status: str
-    created_at: str

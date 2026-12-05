@@ -64,10 +64,10 @@ Cart lives in the browser (`localStorage`, per signed-in email), so it survives 
 - [x] Step 4: rewrite `backend/app/config.py` (paths, categories, `SS_DB_PATH` and `SS_UPLOAD_DIR` env vars) and `backend/app/db.py` (the five tables, `init_db`, `reset_db` that also empties the upload folder). Update `backend/seed.py` and `backend/serve.py` (`SS_RESET_DB`). (Done. `rules.py` and a new `security.py` were written here too, because `db.py` needs the start balance and password hashing for the sample accounts. The API still uses the old tables until Group B, so the backend does not start between these two commits.) (Done. `rules.py` and a new `security.py` were written here too, because `db.py` needs the start balance and password hashing for the sample accounts. The API still uses the old tables until Group B, so the backend does not start between these two commits.)
 
 ### Group B: backend rules and API (commit "Backend: auth, store, checkout, seller and admin API with tests")
-- [ ] Step 5: rewrite `backend/app/rules.py`: `PHOTO_PRICE`, `START_BALANCE`, `check_checkout`, `mask_email`, `check_image(bytes)`.
-- [ ] Step 6: new `backend/app/auth.py` (hashing, tokens, `current_user`, `require_user`, `require_admin` dependencies).
-- [ ] Step 7: rewrite `backend/app/schemas.py`, `backend/app/services.py` and `backend/app/main.py` for the API above.
-- [ ] Step 8: rewrite `backend/tests/conftest.py`, `backend/tests/test_rules.py`, `backend/tests/test_api.py`: R-1 to R-8, search and filter, masked emails, 401 and 403, upload checks, seed counts. Run `uv run pytest`.
+- [x] Step 5: rewrite `backend/app/rules.py`: `PHOTO_PRICE`, `START_BALANCE`, `check_checkout`, `mask_email`, `check_image(bytes)`.
+- [x] Step 6: new `backend/app/auth.py` (hashing, tokens, `current_user`, `require_user`, `require_admin` dependencies).
+- [x] Step 7: rewrite `backend/app/schemas.py`, `backend/app/services.py` and `backend/app/main.py` for the API above.
+- [x] Step 8: rewrite `backend/tests/conftest.py`, `backend/tests/test_rules.py`, `backend/tests/test_api.py`: R-1 to R-8, search and filter, masked emails, 401 and 403, upload checks, seed counts. Run `uv run pytest`.
 
 ### Group C: frontend store and checkout (commit "Frontend: sign-in, store, photo page, cart and checkout")
 - [ ] Step 9: rewrite `frontend/src/types.ts`, `frontend/src/api.ts`; new `frontend/src/lib/cart.ts` (localStorage cart) and `frontend/src/lib/auth.tsx` (current user via TanStack Query); update `frontend/src/lib/validation.ts` and `frontend/src/lib/labels.ts`.
