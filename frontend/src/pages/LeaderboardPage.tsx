@@ -76,7 +76,7 @@ export function LeaderboardPage() {
                       <span className="hidden sm:block">
                         <CategoryBadge id={p.category} label={p.category_label} />
                       </span>
-                      <span className="w-24 text-right font-mono text-sm font-semibold">{votesLabel(p.coins_earned)}</span>
+                      <span className="w-32 text-right text-sm font-semibold whitespace-nowrap">{votesLabel(p.coins_earned)}</span>
                     </Link>
                   </li>
                 ))}
@@ -94,7 +94,7 @@ export function LeaderboardPage() {
                       <span className="block truncate font-mono text-sm">{c.email}</span>
                       <span className="text-xs text-ink-soft">{c.shots === 1 ? '1 shot' : `${c.shots} shots`}</span>
                     </span>
-                    <span className="font-mono text-sm font-semibold">{votesLabel(c.votes)}</span>
+                    <span className="text-sm font-semibold whitespace-nowrap">{votesLabel(c.votes)}</span>
                   </li>
                 ))}
               </ol>
