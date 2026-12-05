@@ -321,3 +321,10 @@ mua cong thuc"
 **Context**: DELIVER - Infrastructure Design, Step 4 (waiting for answers).
 
 ---
+## Secret Check
+**Timestamp**: 2026-12-05T18:32:22Z
+**User Message**: "kiểm tra xem bạn có bỏ key hay password nào trong project k nhé"
+**Agent Reply**: "Scanned all tracked files and every line added in git history (53 commits, 31,744 diff lines): no AWS keys, private keys, GitHub or other API tokens, no .env or key files. Found: the demo passwords of the 3 sample accounts (sample_data.json, SUBMISSION.md, tests), by design; the AWS account ID and IAM user name in three agentworks-docs files, already pushed to the public repo; two fictional example emails. backend/data and e2e/.tmp are gitignored. Proposed redacting the account ID and user name in the current files; asked before touching history."
+**Context**: DELIVER - Infrastructure Design still waiting for answers.
+
+---
