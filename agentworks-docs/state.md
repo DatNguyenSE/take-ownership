@@ -26,6 +26,12 @@
 - [x] Codebase Analysis - Completed on 2026-12-05T12:00:00Z, approved on 2026-12-05T13:05:54Z (the user moved on to the new topic and asked for questions)
 - [ ] Requirements Analysis - In progress. New topic: photo exchange site paid in a site currency (ShareCoin). Questions written to define/requirements/requirement-verification-questions.md, waiting for answers. The morning's requirements.md will be replaced in Step 7.
 
+## Addon Configuration
+| Addon | Enabled | Decided At |
+|---|---|---|
+| Security Essentials | No | Requirements Analysis |
+| Property Testing | No | Requirements Analysis |
+
 ## Codebase Analysis Status
 - [x] Codebase Analysis - Completed on 2026-12-05T12:00:00Z
 - **Artifacts Location**: agentworks-docs/define/codebase-analysis/

@@ -69,7 +69,7 @@ C) Mọi tài khoản đều đăng được, nhưng ảnh phải được admin
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: B (trả lời trong chat lúc 13:11Z: "mỗi được đều có phần spacetrade hoặc khu gì đó để đăng bán". Tên khu đăng bán: xem câu làm rõ 5)
 
 ## Question 5
 Một tấm ảnh bán được bao nhiêu lần? (Câu này thay cho quy tắc tồn kho của đề gốc.)
@@ -82,7 +82,7 @@ C) Mỗi ảnh chỉ có 1 bản. Mua xong thì ảnh thuộc về người mua,
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: X - bán được vô số lần (trả lời trong chat lúc 13:11Z: "mỗi ảnh bán được vô số lần"). Một tài khoản mua cùng một ảnh mấy lần: xem câu làm rõ 3
 
 ## Question 6
 Người bán được đặt giá trong khoảng nào?
@@ -95,7 +95,7 @@ C) Số nguyên bất kỳ từ 1 trở lên
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: X - mọi ảnh giá 1 ShareCoin (trả lời trong chat lúc 13:11Z: "chỉ bán 1 sharecoin với 1 ảnh"). Khác với "ảnh mẫu 1-4 sharecoin" lúc trước: xem câu làm rõ 1
 
 ## Question 7
 Có thu phí giao dịch không? (Câu này thay cho phí giao hàng của đề gốc.)
@@ -108,7 +108,7 @@ C) Mỗi đơn trả thêm 1 ShareCoin phí, bất kể giá trị đơn.
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A (trả lời trong chat lúc 13:11Z: "không thu phí giao dịch")
 
 ## Question 8
 Ngoài 100 ShareCoin lúc tạo tài khoản, người dùng có thêm ShareCoin bằng cách nào?
@@ -138,7 +138,7 @@ C) Không đăng ký. Site có sẵn vài tài khoản mẫu, người dùng ch�
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: A, bản đơn giản (trả lời trong chat lúc 13:11Z: "đăng nhập đơn giảm thôi chứ cần format email + password là được"). Quy tắc mật khẩu: xem câu làm rõ 6
 
 ## Question 10
 Trang admin được bảo vệ thế nào?
@@ -287,7 +287,7 @@ B) Không. Bỏ qua mọi quy tắc SEC (hợp với bản demo, prototype, dự
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: B (trả lời trong chat lúc 13:11Z: "không cần bật hai addon Security Essentials và Property Testing")
 
 ## Question 21: Addon Property Testing
 Có áp dụng các quy tắc property testing (PROPTEST) cho dự án này không?
@@ -300,4 +300,4 @@ C) Không. Bỏ qua mọi quy tắc PROPTEST (hợp với app CRUD đơn giản 
 
 X) Other (please describe after [Response]: tag below)
 
-[Response]: 
+[Response]: C (trả lời trong chat lúc 13:11Z: "không cần bật hai addon Security Essentials và Property Testing")
