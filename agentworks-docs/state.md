@@ -3,7 +3,7 @@
 ## Project Details
 - **Project Kind**: Brownfield
 - **Started On**: 2026-12-05T11:54:18Z
-- **Active Stage**: DEFINE - Codebase Analysis (waiting for approval)
+- **Active Stage**: DEFINE - Requirements Analysis (waiting for answers in requirement-verification-questions.md)
 
 ## Workspace Status
 - **Pre-existing Code**: Yes
@@ -23,8 +23,8 @@
 
 ## Stage Tracker
 - [x] Workspace Scan - Completed on 2026-12-05T11:54:18Z
-- [x] Codebase Analysis - Artifacts completed on 2026-12-05T12:00:00Z, waiting for user approval
-- [ ] Requirements Analysis - Next, after approval. Its question file will ask for the new topic and the addon toggles.
+- [x] Codebase Analysis - Completed on 2026-12-05T12:00:00Z, approved on 2026-12-05T13:05:54Z (the user moved on to the new topic and asked for questions)
+- [ ] Requirements Analysis - In progress. New topic: photo exchange site paid in a site currency (ShareCoin). Questions written to define/requirements/requirement-verification-questions.md, waiting for answers. The morning's requirements.md will be replaced in Step 7.
 
 ## Codebase Analysis Status
 - [x] Codebase Analysis - Completed on 2026-12-05T12:00:00Z
